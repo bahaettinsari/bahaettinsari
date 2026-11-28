@@ -7,7 +7,7 @@
   <meta name="description" content="Bahaettin Sari – Portfolio für Digital Marketing, E-Commerce und Automatisierung.">
   <meta property="og:type" content="profile">
   <meta property="og:title" content="Bahaettin Sari — Social Media &amp; Performance Marketing">
-  <meta property="og:description" content="Social-Media-Manager in Berlin: Meta Ads, Google Ads, Content und E-Commerce. M.Sc. Digital Marketing.">
+  <meta property="og:description" content="Social-Media-Manager in Berlin: Meta Ads, Google Ads, Content, E-Commerce, HR und Recruiting. M.Sc. Digital Marketing.">
   <meta property="og:image" content="https://bahaettinsari.github.io/bahaettinsari/portrait.jpg">
   <meta property="og:url" content="https://bahaettinsari.github.io/bahaettinsari/">
   <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 64 64%27%3E%3Crect width=%2764%27 height=%2764%27 rx=%2714%27 fill=%27%23000%27/%3E%3Ctext x=%2732%27 y=%2742%27 font-family=%27Arial,sans-serif%27 font-size=%2728%27 font-weight=%27700%27 fill=%27%23d4ff3f%27 text-anchor=%27middle%27%3EBS%3C/text%3E%3C/svg%3E">
@@ -84,6 +84,7 @@ h1 .dim { color: #7a7a7a; }
 .now li { display: grid; gap: .15rem; padding: 1rem 1.2rem; border-bottom: 1px solid var(--line); }
 .now li:last-child { border: 0; }
 .now strong { font-weight: 500; }
+.now .hint { color: var(--muted); font-size: .85rem; }
 .now .label { font-size: .72rem; }
 
 /* Stats */
@@ -168,6 +169,16 @@ fieldset output { font-size: .76rem; color: var(--muted); }
 .report { display: grid; gap: .3rem; padding: 1rem 1.1rem; border-left: 2px solid var(--accent); border-radius: 0 .7rem .7rem 0; background: var(--surface-2); }
 .report p { color: var(--ink); }
 
+.transfer { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1rem; margin-bottom: 1rem; }
+.funnel { display: grid; gap: 1rem; margin-top: .8rem; }
+.funnel-inputs { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 7.5rem), 1fr)); gap: .8rem; align-items: end; }
+.funnel-steps { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); border: 1px solid var(--line-2); border-radius: .8rem; overflow: hidden; }
+.funnel-steps li { display: grid; gap: .2rem; padding: 1rem; background: #000; }
+.funnel-steps li + li { border-left: 1px solid var(--line); }
+.funnel-steps span { font: 500 .75rem var(--mono); color: var(--muted); }
+.funnel-steps b { font-size: clamp(1.4rem, 3vw, 2rem); font-weight: 600; letter-spacing: -.04em; }
+.funnel-steps .hit b { color: var(--accent); }
+
 /* Profile */
 .about { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 3rem; }
 .about .big { font-size: clamp(1.4rem, 2.8vw, 2.1rem); font-weight: 500; letter-spacing: -.035em; line-height: 1.3; }
@@ -178,6 +189,7 @@ fieldset output { font-size: .76rem; color: var(--muted); }
 .roles span { padding: .2rem .55rem; border-radius: .35rem; background: #161616; white-space: nowrap; }
 .roles span:last-child { background: #d4ff3f14; color: var(--accent); }
 .nobr { white-space: nowrap; }
+.roles .br { flex-basis: 100%; height: 0; }
 .slogan { font-size: clamp(1.6rem, 3.4vw, 2.6rem); font-weight: 500; letter-spacing: -.04em; line-height: 1.1; color: #7a7a7a; margin-bottom: 1.4rem; }
 .now-top { display: flex; align-items: center; gap: 1rem; padding: 1.2rem; border-bottom: 1px solid var(--line); }
 .now-top div { display: grid; gap: .1rem; min-width: 0; }
@@ -247,8 +259,12 @@ footer a:hover { color: var(--ink); }
   .mnav { display: block; }
 }
 @media (max-width: 600px) {
+  .roles .br { display: none; }
   .wrap { width: min(100% - 2rem, 68rem); }
-  .grid2, .ab, .skills, .proofs { grid-template-columns: minmax(0, 1fr); }
+  .grid2, .ab, .skills, .proofs, .transfer { grid-template-columns: minmax(0, 1fr); }
+  .funnel-steps { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .funnel-steps li:nth-child(3) { border-left: 0; }
+  .funnel-steps li:nth-child(n+3) { border-top: 1px solid var(--line); }
   .row { grid-template-columns: minmax(0, 1fr); gap: .3rem; }
   .stats > div { padding: 1.3rem; }
 }
@@ -269,19 +285,19 @@ footer a:hover { color: var(--ink); }
   <header class="top">
     <div class="wrap">
       <a class="brand" href="#start">Bahaettin Sari</a>
-      <nav aria-label="Hauptnavigation"><a href="#erfahrung">Erfahrung</a><a href="#projekte">Projekte</a><a href="#ki">KI</a><a href="#ausbildung">Ausbildung</a><a href="#kompetenzen">Kompetenzen</a></nav>
+      <nav aria-label="Hauptnavigation"><a href="#erfahrung">Erfahrung</a><a href="#projekte">Projekte</a><a href="#ki">KI</a><a href="#hr">HR</a><a href="#ausbildung">Ausbildung</a><a href="#kompetenzen">Kompetenzen</a></nav>
       <a class="dot" href="#kontakt">Kontakt</a>
-      <details class="mnav"><summary aria-label="Menü öffnen">Menü</summary><nav aria-label="Mobile Navigation"><a href="#erfahrung">Erfahrung</a><a href="#projekte">Projekte</a><a href="#ki">KI</a><a href="#ausbildung">Ausbildung</a><a href="#kompetenzen">Kompetenzen</a><a href="#kontakt">Kontakt</a></nav></details>
+      <details class="mnav"><summary aria-label="Menü öffnen">Menü</summary><nav aria-label="Mobile Navigation"><a href="#erfahrung">Erfahrung</a><a href="#projekte">Projekte</a><a href="#ki">KI</a><a href="#hr">HR</a><a href="#ausbildung">Ausbildung</a><a href="#kompetenzen">Kompetenzen</a><a href="#kontakt">Kontakt</a></nav></details>
     </div>
   </header>
 
   <main id="main" class="wrap">
     <section class="hero" id="start" aria-labelledby="hero-title">
       <div>
-        <p class="label roles"><span>Social Media</span><span>Performance‑Marketing</span><span>E‑Commerce</span><span>KI &amp; Claude Code</span></p>
+        <p class="label roles"><span>Social Media</span><span>Performance‑Marketing</span><span>E‑Commerce</span><i class="br" aria-hidden="true"></i><span>HR &amp; Recruiting</span><span>KI &amp; Claude Code</span></p>
         <h1 id="hero-title"><span>Bahaettin Sari</span></h1>
         <p class="slogan">Marketing, das messbar wirkt.</p>
-        <p class="sub">Social-Media-Manager mit über fünf Jahren Praxiserfahrung in Meta Ads, Google Ads und Content, dazu E‑Commerce‑Erfahrung mit Shopify und API‑Anbindungen. KI setze ich auf professionellem Niveau ein – mit Schwerpunkt auf Claude Code.</p>
+        <p class="sub">Social-Media-Manager mit über fünf Jahren Praxiserfahrung in Meta Ads, Google Ads und Content, dazu E‑Commerce mit Shopify und KI auf professionellem Niveau (Schwerpunkt Claude Code). Dieses Know‑how möchte ich auch in HR, Employer Branding und Recruiting einbringen.</p>
         <div class="cta"><a class="btn p" href="mailto:bahaettinsari.de@gmail.com">E-Mail schreiben <span class="arrow" aria-hidden="true">→</span></a><a class="btn" href="https://www.linkedin.com/in/bahaettinsari" target="_blank" rel="noopener noreferrer">LinkedIn</a></div>
       </div>
       <aside class="now" aria-label="Kurzprofil">
@@ -289,9 +305,9 @@ footer a:hover { color: var(--ink); }
         <ul>
           <li><span class="label">Schwerpunkte</span><strong><span class="nobr">Meta Ads ·</span> <span class="nobr">Google Ads ·</span> <span class="nobr">Content ·</span> <span class="nobr">Shopify ·</span> <span class="nobr">Claude Code</span></strong></li>
           <li><span class="label">Verfügbar</span><strong>Als Werkstudent · ab 04/2027 in Vollzeit</strong></li>
-          <li><span class="label">Studium</span><strong>M.Sc. Digital Marketing · BSBI Berlin · bis 04/2027</strong></li>
+          <li><span class="label">Studium</span><strong><span class="nobr">M.Sc. Digital Marketing ·</span> <span class="nobr">University of Chichester (UK)</span></strong><small class="hint">Studium in Berlin an der BSBI, Abschluss voraussichtlich 04/2027</small></li>
           <li><span class="label">Deutsch</span><strong>telc B2 · Sprechen 75/75 · Schreiben 45/45</strong></li>
-          <li><span class="label">Sprachen</span><strong>Türkisch · Deutsch · Englisch</strong></li>
+          <li><span class="label">Zielrollen</span><strong><span class="nobr">Social Media ·</span> <span class="nobr">Performance‑Marketing ·</span> <span class="nobr">E‑Commerce ·</span> <span class="nobr">HR &amp; Recruiting ·</span> <span class="nobr">Employer Branding</span></strong></li>
         </ul>
       </aside>
     </section>
@@ -388,10 +404,46 @@ footer a:hover { color: var(--ink); }
       </article>
     </section>
 
+    <section class="section" id="hr">
+      <header class="head"><p class="label">04 — HR &amp; Recruiting</p><h2>Für HR</h2><p>Was ich aus dem Marketing in Employer Branding und Recruiting mitbringe.</p></header>
+      <p class="lead">Gute Bewerberinnen und Bewerber sind dort, wo auch Kundinnen und Kunden sind: auf Instagram, LinkedIn und Google. Meine Erfahrung aus Social Media und Performance&#8209;Marketing lässt sich direkt auf Employer Branding und Recruiting übertragen.</p>
+      <div class="transfer">
+        <article class="card"><div class="body"><p class="label">01 · Employer Branding</p><h3>Karriere-Content</h3><p><strong>Aus der Praxis:</strong> Redaktionsplanung, über 350 Instagram&#8209;Beiträge, Kurzvideos und Livestreams.</p><p><strong>Für HR:</strong> Einblicke ins Team, Karriere-Formate für Instagram und LinkedIn, ein klarer Redaktionsplan.</p></div></article>
+        <article class="card"><div class="body"><p class="label">02 · Recruiting</p><h3>Stellenanzeigen ausspielen</h3><p><strong>Aus der Praxis:</strong> Lokale Meta&#8209; und Google&#8209;Ads&#8209;Kampagnen mit über 200 Neukunden bei ca.&nbsp;1.000&nbsp;€ Budget.</p><p><strong>Für HR:</strong> Stellen gezielt bei passenden Zielgruppen sichtbar machen.</p></div></article>
+        <article class="card"><div class="body"><p class="label">03 · Daten &amp; Reporting</p><h3>Kanäle vergleichen</h3><p><strong>Aus der Praxis:</strong> Kampagnenauswertung und A/B&#8209;Tests.</p><p><strong>Für HR:</strong> Kanäle nach Kosten pro qualifizierter Bewerbung bewerten und Budget gezielt verteilen.</p></div></article>
+        <article class="card"><div class="body"><p class="label">04 · KI &amp; Automatisierung</p><h3>Prozesse entlasten</h3><p><strong>Aus der Praxis:</strong> Claude Code, Automatisierungen und API&#8209;Anbindungen.</p><p><strong>Für HR:</strong> Wiederkehrende Abläufe automatisieren, etwa Entwürfe für Stellenanzeigen – unter Beachtung des Datenschutzes.</p></div></article>
+      </div>
+      <article class="card funnel-card">
+        <div class="body">
+          <p class="label">Beispielrechnung mit angenommenen Werten</p>
+          <h3>Recruiting-Funnel: Was kostet eine Einstellung?</h3>
+          <p>So plane ich Recruiting-Kampagnen: vom Budget über Klicks und Bewerbungen bis zur Einstellung.</p>
+          <details class="demo-toggle"><summary>Interaktive Rechnung öffnen</summary>
+          <div class="funnel" id="funnel-demo">
+            <div class="funnel-inputs">
+              <label>Budget (€) <input type="number" min="0" step="50" value="1000" data-f="budget"></label>
+              <label>Kosten pro Klick (€) <input type="number" min="0.05" step="0.05" value="0.80" data-f="cpc"></label>
+              <label>Bewerbungsquote (%) <input type="number" min="0" max="100" step="0.5" value="4" data-f="apply"></label>
+              <label>Einladung zum Gespräch (%) <input type="number" min="0" max="100" step="1" value="25" data-f="invite"></label>
+              <label>Einstellungsquote (%) <input type="number" min="0" max="100" step="1" value="30" data-f="hire"></label>
+            </div>
+            <ol class="funnel-steps">
+              <li><span>Klicks</span><b data-out="clicks"></b></li>
+              <li><span>Bewerbungen</span><b data-out="apps"></b></li>
+              <li><span>Gespräche</span><b data-out="talks"></b></li>
+              <li class="hit"><span>Einstellungen</span><b data-out="hires"></b></li>
+            </ol>
+            <div class="report"><h4 class="label">Kennzahlen</h4><p role="status" data-out="kpi"></p></div>
+          </div>
+          </details>
+        </div>
+      </article>
+    </section>
+
     <section class="section" id="ausbildung">
-      <header class="head"><p class="label">04 — Ausbildung &amp; Nachweise</p><h2>Ausbildung</h2><p>Masterstudium in Berlin, Bachelor mit ZAB-Anerkennung.</p></header>
+      <header class="head"><p class="label">05 — Ausbildung &amp; Nachweise</p><h2>Ausbildung</h2><p>Masterstudium in Berlin, Bachelor mit ZAB-Anerkennung.</p></header>
       <div class="rows">
-        <article class="row"><p class="label">10/2025 — 04/2027</p><div><h3>M.Sc. Digital Marketing<span>University of Chichester / BSBI, Berlin</span></h3><p>Voraussichtlicher Abschluss 04/2027. Masterarbeit: „The Integration of Generative Artificial Intelligence into SEO and Content Marketing: Opportunities and Challenges for Companies in Germany“.</p><details class="modules"><summary>Module ansehen</summary><ul class="tags"><li>Introduction to Digital Marketing</li><li>Brand Management</li><li>Digital Campaign Planning</li><li>Global Marketing</li><li>Research Methods</li><li>Customer Insight</li></ul></details></div></article>
+        <article class="row"><p class="label">10/2025 — 04/2027</p><div><h3>M.Sc. Digital Marketing<span>University of Chichester (Großbritannien) · Studium an der BSBI Berlin</span></h3><p>Der Abschluss wird von der University of Chichester verliehen; das Vollzeitstudium findet in Berlin an der Berlin School of Business and Innovation (BSBI), ihrer Partnerhochschule, statt. Voraussichtlicher Abschluss 04/2027. Masterarbeit: „The Integration of Generative Artificial Intelligence into SEO and Content Marketing: Opportunities and Challenges for Companies in Germany“.</p><details class="modules"><summary>Module ansehen</summary><ul class="tags"><li>Introduction to Digital Marketing</li><li>Brand Management</li><li>Digital Campaign Planning</li><li>Global Marketing</li><li>Research Methods</li><li>Customer Insight</li></ul></details></div></article>
         <article class="row"><p class="label">09/2021 — 06/2025</p><div><h3>Bachelor in Politikwissenschaft und öffentlicher Verwaltung<span>Akdeniz Üniversitesi, Antalya</span></h3><p>Laut ZAB-Zeugnisbewertung einem deutschen Hochschulabschluss auf Bachelor‑Ebene gleichwertig.</p><details class="modules"><summary>Relevante Module ansehen</summary><ul class="tags"><li>Public Relations in Public Administration</li><li>Political Communication</li><li>Research Methods in Social Sciences</li><li>Political Psychology</li><li>Introduction to Economics I–II</li><li>Microeconomics</li><li>Introduction to Information Technologies</li></ul></details></div></article>
         <article class="row"><p class="label">06/2024</p><div><h3>Erasmus+-Programm (14 Tage)<span>Berlin, Wrocław, Prag</span></h3></div></article>
         <article class="row"><p class="label">2016 — 2021</p><div><h3>Hochschulreife<span>Antalya Erünal Gymnasium für Sozialwissenschaften</span></h3></div></article>
@@ -412,7 +464,7 @@ footer a:hover { color: var(--ink); }
     </section>
 
     <section class="section" id="kompetenzen">
-      <header class="head"><p class="label">05 — Kompetenzen</p><h2>Kompetenzen</h2><p>KI, Marketing, E-Commerce, Software und Sprachen.</p></header>
+      <header class="head"><p class="label">06 — Kompetenzen</p><h2>Kompetenzen</h2><p>KI, Marketing, E-Commerce, Software und Sprachen.</p></header>
       <div class="skills">
         <div class="card skill-wide"><div class="body"><p class="label">KI &amp; Automatisierung</p><ul><li>Claude Code (Experte)</li><li>Skills, Plugins, MCP &amp; Hooks</li><li>Prompt Engineering</li><li>KI‑gestützte Kampagnenanalyse</li><li>KI‑gestützte Content-Erstellung</li></ul></div></div>
         <div class="card"><div class="body"><p class="label">Marketing</p><ul><li>Meta Ads</li><li>Google Ads</li><li>Social‑Media‑Strategie</li><li>Redaktionsplanung</li><li>Content‑Marketing</li><li>Kurzvideos</li><li>Livestreams</li></ul></div></div>
@@ -423,7 +475,7 @@ footer a:hover { color: var(--ink); }
     </section>
 
     <section class="card contact" id="kontakt">
-      <p class="label">06 — Kontakt</p>
+      <p class="label">07 — Kontakt</p>
       <h2>Lassen Sie uns sprechen.</h2>
       <p>Für Stellenangebote, Projektanfragen und fachlichen Austausch.</p>
       <p class="mail"><a href="mailto:bahaettinsari.de@gmail.com">bahaettinsari.de@gmail.com</a></p>
@@ -503,6 +555,32 @@ footer a:hover { color: var(--ink); }
       button.disabled = false;
     },650);
   });
+})();
+</script>
+<script>
+(() => {
+  // Recruiting funnel example: budget -> clicks -> applications -> interviews -> hires
+  const box = document.querySelector('#funnel-demo');
+  const num = new Intl.NumberFormat('de-DE', {maximumFractionDigits: 1});
+  const eur = new Intl.NumberFormat('de-DE', {style: 'currency', currency: 'EUR', maximumFractionDigits: 0});
+  const val = (k, max) => Math.min(max, Math.max(0, Number(box.querySelector('[data-f="' + k + '"]').value) || 0));
+  const out = (k, v) => { box.querySelector('[data-out="' + k + '"]').textContent = v; };
+  function update() {
+    const budget = val('budget', 1e7), cpc = Math.max(0.05, val('cpc', 1000));
+    const clicks = budget / cpc;
+    const apps = clicks * val('apply', 100) / 100;
+    const talks = apps * val('invite', 100) / 100;
+    const hires = talks * val('hire', 100) / 100;
+    out('clicks', num.format(Math.round(clicks)));
+    out('apps', num.format(Math.round(apps)));
+    out('talks', num.format(Math.round(talks)));
+    out('hires', hires >= 1 ? '≈ ' + Math.round(hires) : num.format(hires));
+    out('kpi', apps > 0
+      ? 'Kosten pro Bewerbung: ' + eur.format(budget / apps) + (hires > 0 ? ' · Kosten pro Einstellung: ' + eur.format(budget / hires) : '') + '. Die Quoten sind Annahmen – in einer echten Kampagne ersetze ich sie durch gemessene Werte.'
+      : 'Mit diesen Werten entstehen keine Bewerbungen. Bitte Budget oder Quoten anpassen.');
+  }
+  box.addEventListener('input', update);
+  update();
 })();
 </script>
 <script data-goatcounter="https://bahaettinsari.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
