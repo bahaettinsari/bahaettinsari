@@ -39,15 +39,15 @@ a { color: inherit; text-decoration: none; }
 :focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; border-radius: 6px; }
 .wrap { width: min(100% - 3rem, 68rem); margin-inline: auto; }
 .label { font: 500 .78rem/1.5 var(--mono); color: var(--muted); letter-spacing: .01em; }
-.skip { position: fixed; left: 1rem; top: 1rem; z-index: 20; transform: translateY(-200%); padding: .5rem 1rem; border-radius: 99px; background: var(--ink); color: #000; }
+.skip { position: fixed; left: 1rem; top: 1rem; z-index: 20; transform: translateY(-200%); padding: .75rem 1rem; border-radius: 99px; background: var(--ink); color: #000; }
 .skip:focus { transform: none; }
 
 /* Header */
 .top { position: sticky; top: 0; z-index: 10; background: #000000c7; backdrop-filter: blur(14px) saturate(150%); border-bottom: 1px solid var(--line); }
 .top .wrap { display: flex; align-items: center; justify-content: space-between; gap: 1rem; height: 4rem; }
-.brand { font-weight: 600; }
+.brand { display: inline-flex; align-items: center; min-height: 2.75rem; font-weight: 600; }
 .top nav { display: flex; gap: .25rem; }
-.top nav a { padding: .5rem .8rem; border-radius: 99px; color: var(--muted); font-size: .9rem; transition: color .2s, background .2s; }
+.top nav a { display: inline-flex; align-items: center; min-height: 2.75rem; padding: 0 .8rem; border-radius: 99px; color: var(--muted); font-size: .9rem; transition: color .2s, background .2s; }
 .top nav a:hover { color: var(--ink); background: var(--surface-2); }
 .dot { display: inline-flex; align-items: center; gap: .5rem; min-height: 2.75rem; font: 500 .78rem var(--mono); color: var(--muted); transition: color .2s; }
 .dot:hover { color: var(--ink); }
@@ -103,9 +103,6 @@ h2 { font-size: clamp(2.2rem, 5vw, 3.8rem); font-weight: 600; letter-spacing: -.
 
 /* Cards */
 .card { position: relative; border: 1px solid var(--line); border-radius: 1rem; background: var(--surface); overflow: hidden; transition: border-color .25s; }
-.card:hover { border-color: var(--line-2); }
-.card::before { content: ""; position: absolute; inset: 0; pointer-events: none; opacity: 0; transition: opacity .3s; background: radial-gradient(24rem circle at var(--mx, 50%) var(--my, 0%), #ffffff0d, transparent 60%); }
-.card:hover::before { opacity: 1; }
 .body { display: grid; gap: .9rem; align-content: start; padding: clamp(1.5rem, 3.5vw, 2.4rem); }
 .card h3 { font-size: clamp(1.35rem, 2.4vw, 1.75rem); font-weight: 600; letter-spacing: -.04em; line-height: 1.15; }
 .card p { color: var(--muted); }
@@ -116,27 +113,30 @@ h2 { font-size: clamp(2.2rem, 5vw, 3.8rem); font-weight: 600; letter-spacing: -.
 
 /* Neva flow */
 .flow { display: grid; gap: .6rem; align-content: center; padding: clamp(1.5rem, 3.5vw, 2.4rem); background: radial-gradient(30rem 20rem at 100% 100%, #d4ff3f0d, transparent 70%); }
-.flow li { display: flex; justify-content: space-between; align-items: center; gap: 1rem; padding: .85rem 1rem; border: 1px solid var(--line-2); border-radius: .7rem; background: #000; font: 500 .85rem var(--mono); }
-.flow li span:last-child { color: var(--muted); }
-.flow li.hit { border-color: var(--accent); color: var(--accent); }
-.flow li.hit span:last-child { color: var(--accent); font-size: 1.1rem; }
+.flow { position: relative; }
+.flow li { position: relative; display: flex; align-items: center; gap: .9rem; padding: .55rem 0; font: 500 .9rem var(--mono); color: var(--muted); }
+.flow li:not(:last-child)::after { content: ""; position: absolute; left: .95rem; top: 2.4rem; height: calc(100% - 1.8rem); width: 1px; background: var(--line-2); }
+.flow .step { display: grid; place-items: center; flex: none; width: 1.9rem; height: 1.9rem; border-radius: 50%; border: 1px solid var(--line-2); color: var(--ink); font-size: .8rem; }
+.flow li.hit { color: var(--accent); }
+.flow li.hit .step { border-color: var(--accent); background: var(--accent); color: #000; }
 .tags { display: flex; flex-wrap: wrap; gap: .4rem; }
 .modules { margin-top: .8rem; max-width: 46rem; }
 .modules .tags { padding-bottom: .4rem; }
-.tags span, .tags li { padding: .25rem .6rem; border: 1px solid var(--line-2); border-radius: 99px; font: 500 .72rem var(--mono); color: var(--muted); }
+.tags span, .tags li { padding: .3rem .6rem; border-radius: .35rem; background: #161616; font: 500 .74rem var(--mono); color: #b5b5b5; }
 
 /* Sync demo */
 .sync { display: grid; gap: 1rem; align-content: center; padding: clamp(1.5rem, 3.5vw, 2.4rem); }
 .sync figcaption { display: grid; gap: .2rem; }
 .sync figcaption strong { font-size: 1.25rem; font-weight: 600; letter-spacing: -.03em; }
-.sync ol { display: grid; gap: .6rem; }
-.sync li { display: grid; grid-template-columns: auto 1fr auto; align-items: center; gap: .9rem; padding: .85rem 1rem; border: 1px solid var(--line-2); border-radius: .7rem; background: #000; transition: border-color .3s, box-shadow .3s; }
+.sync ol { display: grid; border: 1px solid var(--line-2); border-radius: .8rem; overflow: hidden; }
+.sync li { display: grid; grid-template-columns: auto 1fr auto; align-items: center; gap: .9rem; padding: .85rem 1rem; background: #000; transition: background .3s, box-shadow .3s; }
+.sync li + li { border-top: 1px solid var(--line); }
 .sync li strong { font-weight: 500; }
 .sync small { display: block; color: var(--muted); font-size: .8rem; }
 .sync-index, .sync-value { font: 500 .8rem var(--mono); color: var(--muted); }
 .sync-value b { color: var(--ink); font-size: 1rem; }
-[data-sync="sending"] li:nth-child(2) { border-color: #777; box-shadow: 0 0 0 3px #ffffff0f; }
-[data-sync="done"] li:nth-child(3) { border-color: var(--accent); box-shadow: 0 0 0 3px #d4ff3f14; }
+[data-sync="sending"] li:nth-child(2) { background: #161616; box-shadow: inset 2px 0 0 #888; }
+[data-sync="done"] li:nth-child(3) { background: #d4ff3f0d; box-shadow: inset 2px 0 0 var(--accent); }
 [data-sync="done"] .sync-state { color: var(--accent); }
 .demo { display: grid; gap: .7rem; padding: 1rem; border: 1px dashed var(--line-2); border-radius: .7rem; }
 .demo .btn { justify-self: start; }
@@ -147,6 +147,9 @@ summary { display: inline-flex; align-items: center; gap: .55rem; min-height: 2.
 summary::-webkit-details-marker { display: none; }
 summary::before { content: "+"; display: grid; place-items: center; width: 1.25rem; height: 1.25rem; border: 1px solid var(--line-2); border-radius: 50%; font: 500 .8rem var(--mono); color: var(--muted); transition: transform .25s var(--ease); }
 details[open] summary::before { transform: rotate(45deg); }
+summary { transition: color .2s; }
+summary:hover { color: var(--accent); }
+summary:hover::before { border-color: var(--accent); color: var(--accent); }
 .demo-toggle > .lab { margin-top: .8rem; }
 
 /* AI lab */
@@ -172,8 +175,8 @@ fieldset output { font-size: .76rem; color: var(--muted); }
 .about { grid-template-columns: minmax(0, 14rem) minmax(0, 1fr); align-items: start; }
 .about-text { display: grid; gap: 1.2rem; }
 .roles { display: flex; flex-wrap: wrap; gap: .35rem .5rem; }
-.roles span { padding: .2rem .6rem; border: 1px solid var(--line-2); border-radius: 99px; white-space: nowrap; }
-.roles span:last-child { border-color: #d4ff3f66; color: var(--accent); }
+.roles span { padding: .2rem .55rem; border-radius: .35rem; background: #161616; white-space: nowrap; }
+.roles span:last-child { background: #d4ff3f14; color: var(--accent); }
 .nobr { white-space: nowrap; }
 .slogan { font-size: clamp(1.6rem, 3.4vw, 2.6rem); font-weight: 500; letter-spacing: -.04em; line-height: 1.1; color: #7a7a7a; margin-bottom: 1.4rem; }
 .now-top { display: flex; align-items: center; gap: 1rem; padding: 1.2rem; border-bottom: 1px solid var(--line); }
@@ -181,13 +184,13 @@ fieldset output { font-size: .76rem; color: var(--muted); }
 .now-top strong { font-size: 1.15rem; font-weight: 600; letter-spacing: -.02em; }
 .now-top span { color: var(--muted); font-size: .9rem; }
 .portrait { width: 5.5rem; height: auto; aspect-ratio: 555 / 720; object-fit: cover; border: 1px solid var(--line-2); border-radius: .8rem; flex: none; }
-.mail { font: 500 clamp(1rem, 2.4vw, 1.3rem) var(--mono); }
-.mail a { border-bottom: 1px solid var(--line-2); transition: border-color .2s; }
-.mail a:hover { border-color: var(--accent); }
+.mail { font: 500 clamp(.9rem, 3.6vw, 1.3rem) var(--mono); overflow-wrap: anywhere; }
+.mail a { display: inline-flex; align-items: center; min-height: 2.75rem; text-decoration: underline; text-decoration-color: var(--line-2); text-underline-offset: .3em; transition: text-decoration-color .2s; }
+.mail a:hover { text-decoration-color: var(--accent); }
 .bullets { display: grid; gap: .35rem; margin-top: .6rem; color: var(--muted); max-width: 46rem; }
 .bullets li { position: relative; padding-left: 1.1rem; }
 .bullets li::before { content: ""; position: absolute; left: 0; top: .7em; width: .4rem; height: 1px; background: var(--accent); }
-.proofs { display: grid; grid-template-columns: minmax(0, 1.6fr) minmax(0, 1fr); gap: 1rem; align-items: start; }
+.proofs { display: grid; grid-template-columns: minmax(0, 1.6fr) minmax(0, 1fr); gap: 1rem; align-items: stretch; }
 .scores { display: grid; border-top: 1px solid var(--line); }
 .scores li { display: flex; justify-content: space-between; gap: 1rem; padding: .7rem 0; border-bottom: 1px solid var(--line); color: var(--muted); font-size: .92rem; }
 .scores b { font: 500 .95rem var(--mono); color: var(--accent); }
@@ -215,12 +218,11 @@ body { overflow-wrap: break-word; }
 .skills .body { padding: 1.5rem; }
 .skills li { white-space: nowrap; }
 .skill-wide { grid-column: 1 / -1; border-color: #d4ff3f40; }
-.skill-wide li { border-color: #d4ff3f55; }
+.skill-wide li { background: #d4ff3f14; color: #e9ffa8; }
 .ai-card { margin-bottom: 1rem; border-color: #d4ff3f40; background: radial-gradient(30rem 16rem at 100% 0%, #d4ff3f0f, transparent 70%), var(--surface); }
 .skills .body { gap: 1rem; }
 .skills ul { display: flex; flex-wrap: wrap; gap: .4rem; }
-.skills li { padding: .35rem .7rem; border: 1px solid var(--line-2); border-radius: 99px; font-size: .88rem; transition: border-color .2s; }
-.skills li:hover { border-color: #666; }
+.skills li { padding: .35rem .65rem; border-radius: .35rem; background: #161616; font-size: .88rem; }
 
 /* Contact */
 .contact { margin-top: clamp(5rem, 11vw, 8rem); padding: clamp(3rem, 8vw, 6rem) clamp(1.5rem, 5vw, 4rem); text-align: center; background: radial-gradient(40rem 20rem at 50% 0%, #ffffff12, transparent 70%), var(--surface); }
@@ -280,7 +282,7 @@ footer a:hover { color: var(--ink); }
         <h1 id="hero-title"><span>Bahaettin Sari</span></h1>
         <p class="slogan">Marketing, das messbar wirkt.</p>
         <p class="sub">Social-Media-Manager mit über fünf Jahren Praxiserfahrung in Meta Ads, Google Ads und Content, dazu E‑Commerce‑Erfahrung mit Shopify und API‑Anbindungen. KI setze ich auf professionellem Niveau ein – mit Schwerpunkt auf Claude Code.</p>
-        <div class="cta"><a class="btn p" href="mailto:bahaettinsari.de@gmail.com">E-Mail schreiben <span class="arrow" aria-hidden="true">→</span></a><a class="btn" href="https://www.linkedin.com/in/bahaettinsari" rel="noopener noreferrer">LinkedIn</a></div>
+        <div class="cta"><a class="btn p" href="mailto:bahaettinsari.de@gmail.com">E-Mail schreiben <span class="arrow" aria-hidden="true">→</span></a><a class="btn" href="https://www.linkedin.com/in/bahaettinsari" target="_blank" rel="noopener noreferrer">LinkedIn</a></div>
       </div>
       <aside class="now" aria-label="Kurzprofil">
         <div class="now-top"><img class="portrait" src="portrait.jpg" width="555" height="720" alt="Porträt von Bahaettin Sari"><div><p class="label">Kurzprofil</p><strong>Social‑Media‑Manager &amp; Performance‑Marketer</strong><span>5+ Jahre Erfahrung · Berlin</span></div></div>
@@ -324,14 +326,20 @@ footer a:hover { color: var(--ink); }
             <div class="tags"><span>Instagram</span><span>YouTube</span><span>Meta Ads</span><span>Google Ads</span></div>
           </div>
           <ol class="flow" aria-label="Customer Journey">
-            <li><span>Anzeige sehen</span><span aria-hidden="true">→</span></li>
-            <li><span>Kurs entdecken</span><span aria-hidden="true">→</span></li>
-            <li class="hit"><span>Anmelden</span><span>200+</span></li>
-            <li><span>Kursplätze</span><span>100&nbsp;% besetzt</span></li>
+            <li><span class="step">1</span><span>Anzeige sehen</span></li>
+            <li><span class="step">2</span><span>Kurs entdecken</span></li>
+            <li><span class="step">3</span><span>Anmelden</span></li>
+            <li class="hit"><span class="step">✓</span><span>200+ Neukunden · Kursplätze 100&nbsp;% besetzt</span></li>
           </ol>
         </article>
 
         <article class="card split">
+          <div class="body">
+            <p class="label">Integration · In Arbeit</p>
+            <h3>Shopify × Warenwirtschaft</h3>
+            <p>Aufbau eines Onlineshops für ein Unternehmen und Anbindung der Warenwirtschaft (Wawi) per API‑Connector an Shopify.</p>
+            <details><summary>Integration ansehen</summary><p>Der API‑Connector bildet die Verbindung zwischen Shopify und der Warenwirtschaft, damit Bestände im Shop aktuell bleiben.</p></details>
+          </div>
           <figure class="sync" aria-labelledby="sync-title">
             <figcaption><span class="label">Datenfluss · Beispiel</span><strong id="sync-title">Bestandsabgleich</strong></figcaption>
             <ol>
@@ -339,14 +347,8 @@ footer a:hover { color: var(--ink); }
               <li><span class="sync-index" aria-hidden="true">02</span><div><strong>REST-API</strong><small>Überträgt die Bestandsänderung</small></div><span class="sync-value sync-state" data-stock-view="status">Bereit</span></li>
               <li><span class="sync-index" aria-hidden="true">03</span><div><strong>Onlineshop</strong><small>Zielsystem · verfügbarer Bestand</small></div><span class="sync-value"><b data-stock-view="shop">12</b> Stk.</span></li>
             </ol>
-          </figure>
-          <div class="body">
-            <p class="label">Integration · In Arbeit</p>
-            <h3>Shopify × Warenwirtschaft</h3>
-            <p>Aufbau eines Onlineshops für ein Unternehmen und Anbindung der Warenwirtschaft (Wawi) per API‑Connector an Shopify.</p>
-            <details><summary>Integration ansehen</summary><p>Der API‑Connector bildet die Verbindung zwischen Shopify und der Warenwirtschaft, damit Bestände im Shop aktuell bleiben.</p></details>
             <div class="demo" id="lager-demo"><p class="label">Demo mit Beispieldaten</p><p>Warenlager: <output id="lager-zahl">12</output> · Onlineshop: <output id="shop-zahl">12</output></p><button type="button" class="btn" id="lager-aktion">Bestand aktualisieren</button><p id="lager-status" role="status">Beide Bestände sind synchron.</p></div>
-          </div>
+          </figure>
         </article>
 
         <article class="card"><div class="body"><p class="label">Softwareentwicklung</p><h3>ERP für den Onlinehandel</h3><p>Eigenentwicklung (Frontend und Backend) für die Bestellabwicklung vom Lagerbestand bis zum Rechnungsversand.</p><details><summary>Funktionsumfang ansehen</summary><p>Die Oberfläche und das Backend decken zwei zentrale Aufgaben ab: Lagerbestände verwalten und Rechnungen versenden.</p></details></div></article>
@@ -425,7 +427,7 @@ footer a:hover { color: var(--ink); }
       <h2>Lassen Sie uns sprechen.</h2>
       <p>Für Stellenangebote, Projektanfragen und fachlichen Austausch.</p>
       <p class="mail"><a href="mailto:bahaettinsari.de@gmail.com">bahaettinsari.de@gmail.com</a></p>
-      <div class="cta"><a class="btn p" href="mailto:bahaettinsari.de@gmail.com">E-Mail schreiben <span class="arrow" aria-hidden="true">→</span></a><a class="btn" href="https://www.linkedin.com/in/bahaettinsari" rel="noopener noreferrer">LinkedIn</a></div>
+      <div class="cta"><a class="btn p" href="mailto:bahaettinsari.de@gmail.com">E-Mail schreiben <span class="arrow" aria-hidden="true">→</span></a><a class="btn" href="https://www.linkedin.com/in/bahaettinsari" target="_blank" rel="noopener noreferrer">LinkedIn</a></div>
     </section>
   </main>
 
@@ -433,15 +435,6 @@ footer a:hover { color: var(--ink); }
 
 <script>
 (() => {
-  // Cursor spotlight on cards
-  document.addEventListener('pointermove', e => {
-    const card = e.target.closest?.('.card');
-    if (!card) return;
-    const r = card.getBoundingClientRect();
-    card.style.setProperty('--mx', (e.clientX - r.left) + 'px');
-    card.style.setProperty('--my', (e.clientY - r.top) + 'px');
-  }, { passive: true });
-
   // Close mobile menu after choosing a section
   document.querySelectorAll('.mnav a').forEach(a => a.addEventListener('click', () => a.closest('details').open = false));
 
