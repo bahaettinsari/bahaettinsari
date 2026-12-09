@@ -625,6 +625,14 @@ footer button.linkish:hover { color: var(--ink); }
 </script>
 <script>
 (() => {
+  // Contact clicks as GA4 events; only sent once GTM is loaded (i.e. after consent), never queued before.
+  document.addEventListener('click', e => {
+    const a = e.target.closest('a');
+    if (!a || !window.__gtmLoaded) return;
+    const where = a.closest('section, header, footer')?.id || 'seite';
+    if (a.href.startsWith('mailto:')) gtag('event', 'email_click', { link_location: where });
+    else if (a.hostname.endsWith('linkedin.com')) gtag('event', 'linkedin_click', { link_location: where });
+  });
   // Cookie consent: "Ablehnen" and "Akzeptieren" are equally prominent; choice is stored locally and can be changed in the footer.
   const banner = document.getElementById('cookie-banner');
   const get = () => { try { return localStorage.getItem('consent'); } catch (e) { return null; } };
