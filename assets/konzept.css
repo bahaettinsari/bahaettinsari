@@ -117,3 +117,10 @@
 .g-item .post { font-size: .66rem; }
 .g-item .g-ad { font-size: 1.45rem; }
 @media (max-width: 640px) { .post { font-size: .95rem; } }
+.ktabs { display: flex; flex-wrap: wrap; gap: .5rem; padding-top: clamp(1.5rem, 4vw, 2.5rem); }
+.ktabs a { display: inline-flex; align-items: center; gap: .6rem; min-height: 2.75rem; padding: 0 1rem; border-radius: 99px; border: 1px solid var(--line-2); font-size: .88rem; color: var(--muted); transition: border-color .2s, color .2s; }
+.ktabs a span { font: 600 .7rem var(--mono); color: var(--accent); }
+.ktabs a:hover { color: var(--ink); border-color: var(--muted); }
+.ktabs a[aria-current="page"] { color: #0a0a0a; background: var(--accent); border-color: var(--accent); }
+.ktabs a[aria-current="page"] span { color: #0a0a0a; }
+.ktabs + .page-head { padding-top: 1.5rem; }
