@@ -104,3 +104,16 @@
   .kz-grid3, .kz-brand, .ads, .phones { grid-template-columns: minmax(0, 1fr); }
   .phones { max-width: 22rem; margin-inline: auto; }
 }
+/* posts scale via font-size on the post (em units inside) */
+.post { font-size: clamp(.8rem, 1.45vw, 1.02rem); padding: 1.2em; }
+.post .big { font-size: 2em; }
+.post .sub2 { font-size: .85em; }
+.p1 .ov { font-size: 1.6em; }
+.p2 .loc { top: 1em; left: 1em; font-size: .68em; }
+.p3 .tag3 { top: 1em; right: 1em; font-size: .7em; }
+.p3 .price { font-size: 1em; } .p3 .price b { font-size: 1.5em; }
+.p3 .cta3 { font-size: .74em; }
+.ad-img p { font-size: 1em; }
+.g-item .post { font-size: .66rem; }
+.g-item .g-ad { font-size: 1.45rem; }
+@media (max-width: 640px) { .post { font-size: .95rem; } }

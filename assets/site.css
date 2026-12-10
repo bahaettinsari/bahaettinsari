@@ -484,3 +484,13 @@ h1 { font-size: clamp(3rem, 7vw, 6.6rem); }
 .page-head h1::after { content: "."; color: var(--accent); }
 .js .row.rv { transform: translateY(20px); }
 .row:hover { background: #0a0a0a; }
+/* homepage gallery */
+.gallery { display: grid; grid-auto-flow: column; grid-auto-columns: minmax(15rem, 1fr); gap: 1rem; overflow-x: auto; padding: .4rem .2rem 1.2rem; scroll-snap-type: x mandatory; scrollbar-width: thin; }
+.g-item { display: grid; gap: .7rem; scroll-snap-align: start; }
+.g-item > span { font: 500 .75rem var(--mono); color: var(--muted); }
+.g-item .post, .g-item .g-logo, .g-item .g-ad { aspect-ratio: 1; border-radius: 1rem; overflow: hidden; border: 1px solid var(--line); transition: transform .4s var(--ease), box-shadow .4s; }
+.g-logo { display: grid; place-items: center; background: #F3E9DC; }
+.g-logo svg { width: 100%; height: auto; }
+.g-item:hover .post, .g-item:hover .g-logo, .g-item:hover .g-ad { transform: translateY(-6px) rotate(-1deg); box-shadow: 0 30px 60px -30px #C8553D88; }
+.g-item:hover > span { color: var(--accent); }
+@media (min-width: 1000px) { .gallery { grid-auto-flow: row; grid-template-columns: repeat(5, minmax(0, 1fr)); overflow: visible; } }
