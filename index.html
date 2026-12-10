@@ -246,7 +246,7 @@ body { overflow-wrap: break-word; }
 /* Skills */
 .skills { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 15.5rem), 1fr)); gap: 1rem; }
 .skills .body { padding: 1.5rem; }
-.skills li { white-space: nowrap; }
+.skills li { white-space: normal; }
 .skill-wide { grid-column: 1 / -1; border-color: #d4ff3f40; }
 .skill-row { grid-column: 1 / -1; }
 .skill-wide li { background: #d4ff3f14; color: #e9ffa8; }
@@ -382,10 +382,10 @@ footer button.linkish:hover { color: var(--ink); }
 
         <article class="card split">
           <div class="body">
-            <p class="label">Integration · In Arbeit</p>
+            <p class="label">E-Commerce · Berliner Einzelhändler · laufend</p>
             <h3>Shopify × Warenwirtschaft</h3>
             <p>Aufbau eines Onlineshops für ein lokales Einzelhandelsgeschäft in Berlin und Anbindung der Warenwirtschaft (Wawi) über eine API-Schnittstelle an Shopify.</p>
-            <details><summary>Integration ansehen</summary><p>Der API‑Connector bildet die Verbindung zwischen Shopify und der Warenwirtschaft, damit Bestände im Shop aktuell bleiben.</p></details>
+            <details><summary>Integration, ERP und Preisvergleich ansehen</summary><p><strong>Integration:</strong> Der API‑Connector verbindet Shopify und die Warenwirtschaft, damit Bestände im Shop aktuell bleiben.</p><p><strong>ERP:</strong> Eigenentwicklung (Frontend und Backend) für die Bestellabwicklung – vom Lagerbestand bis zum Rechnungsversand.</p><p><strong>Preisvergleich:</strong> Lieferanten-APIs liefern Einkaufspreise, die über den Barcode artikelgenau verglichen werden.</p></details>
           </div>
           <figure class="sync" aria-labelledby="sync-title">
             <figcaption><span class="label">Datenfluss · Beispiel</span><strong id="sync-title">Bestandsabgleich</strong></figcaption>
@@ -398,8 +398,24 @@ footer button.linkish:hover { color: var(--ink); }
           </figure>
         </article>
 
-        <article class="card"><div class="body"><p class="label">Softwareentwicklung</p><h3>ERP für den Onlinehandel</h3><p>Für denselben Berliner Händler: Eigenentwicklung (Frontend und Backend) für die Bestellabwicklung vom Lagerbestand bis zum Rechnungsversand.</p><details><summary>Funktionsumfang ansehen</summary><p>Die Oberfläche und das Backend decken zwei zentrale Aufgaben ab: Lagerbestände verwalten und Rechnungen versenden.</p></details></div></article>
-        <article class="card"><div class="body"><p class="label">Datenintegration</p><h3>Preisvergleich für den Einkauf</h3><p>Lieferanten-APIs liefern Einkaufspreise, die sich anhand von Barcodes vergleichen lassen.</p><details><summary>Ablauf ansehen</summary><p>Der Barcode dient als gemeinsamer Schlüssel, um Artikel über mehrere Lieferanten hinweg zuzuordnen und ihre Einkaufspreise gegenüberzustellen.</p></details></div></article>
+        <article class="card wide"><div class="body"><p class="label">Employer Branding &amp; Recruiting-Marketing</p><h3>Marketing-Know-how für HR</h3><p>Bei der Neva Kunstakademie habe ich zusätzlich die Personaladministration unterstützt (Personaldaten, Gehaltsübersicht, Leistungsbeurteilungen). Content, Ads und Kanal-Auswertung lassen sich direkt auf Employer Branding und Recruiting übertragen.</p><details class="demo-toggle"><summary>Recruiting-Funnel berechnen (Beispielwerte)</summary>
+          <div class="funnel" id="funnel-demo">
+            <div class="funnel-inputs">
+              <label>Budget (€) <input type="number" min="0" step="50" value="1000" data-f="budget"></label>
+              <label>Kosten pro Klick (€) <input type="number" min="0.05" step="0.05" value="0.80" data-f="cpc"></label>
+              <label>Bewerbungsquote (%) <input type="number" min="0" max="100" step="0.5" value="4" data-f="apply"></label>
+              <label>Einladung zum Gespräch (%) <input type="number" min="0" max="100" step="1" value="25" data-f="invite"></label>
+              <label>Einstellungsquote (%) <input type="number" min="0" max="100" step="1" value="30" data-f="hire"></label>
+            </div>
+            <ol class="funnel-steps">
+              <li><span>Klicks</span><b data-out="clicks"></b></li>
+              <li><span>Bewerbungen</span><b data-out="apps"></b></li>
+              <li><span>Gespräche</span><b data-out="talks"></b></li>
+              <li class="hit"><span>Einstellungen</span><b data-out="hires"></b></li>
+            </ol>
+            <div class="report"><h4 class="label">Kennzahlen</h4><p role="status" data-out="kpi"></p></div>
+          </div>
+          </details><div class="tags"><span>Employer Branding</span><span>Recruiting-Ads</span><span>Kosten pro Bewerbung</span></div></div></article>
         <article class="card wide"><div class="body"><p class="label">Erklärseite · Marketing &amp; Analytics</p><h3>Marketing mit Daten: messen statt raten.</h3><p>Was unterscheidet einen Betrieb, der misst, von einem, der rät? Modellvergleich mit Funnel- und CPA-Grafiken, Überblick über GA4, Search Console, PageSpeed, Trends und Looker Studio – plus interaktiver Kampagnenrechner.</p><p><a class="btn" href="marketing-mit-daten.html">Erklärseite öffnen</a></p><div class="tags"><span>GA4</span><span>Tracking</span><span>KPIs</span><span>Looker Studio</span></div></div></article>
       </div>
     </section>
@@ -436,46 +452,11 @@ footer button.linkish:hover { color: var(--ink); }
       </article>
     </section>
 
-    <section class="section" id="hr">
-      <header class="head"><p class="label">04 — HR &amp; Employer Branding</p><h2>Für HR</h2><p>Praxis in der Personaladministration und was ich aus dem Marketing in Employer Branding und Recruiting mitbringe.</p></header>
-      <p class="lead">Personaladministration kenne ich aus der Praxis: Bei der Neva Kunstakademie habe ich Personaldaten gepflegt, die Gehaltsübersicht geführt, Gehaltszahlungen abgewickelt und an Leistungsbeurteilungen mitgewirkt. Gute Bewerberinnen und Bewerber sind dort, wo auch Kundinnen und Kunden sind: auf Instagram, LinkedIn und Google. Meine Erfahrung aus Social Media und Performance&#8209;Marketing lässt sich direkt auf Employer Branding und Recruiting übertragen.</p>
-      <div class="transfer">
-        <article class="card"><div class="body"><p class="label">01 · Employer Branding</p><h3>Karriere-Content</h3><p><strong>Aus der Praxis:</strong> Redaktionsplanung, über 350 Instagram&#8209;Beiträge, Kurzvideos und Livestreams.</p><p><strong>Für HR:</strong> Einblicke ins Team, Karriere-Formate für Instagram und LinkedIn, ein klarer Redaktionsplan.</p></div></article>
-        <article class="card"><div class="body"><p class="label">02 · Recruiting</p><h3>Stellenanzeigen ausspielen</h3><p><strong>Aus der Praxis:</strong> Lokale Meta&#8209; und Google&#8209;Ads&#8209;Kampagnen mit über 200 Neukundinnen und Neukunden bei ca.&nbsp;1.000&nbsp;€ Gesamtbudget.</p><p><strong>Für HR:</strong> Stellen gezielt bei passenden Zielgruppen sichtbar machen.</p></div></article>
-        <article class="card"><div class="body"><p class="label">03 · Daten &amp; Reporting</p><h3>Kanäle vergleichen</h3><p><strong>Aus der Praxis:</strong> Kampagnenauswertung; A/B&#8209;Tests im Studium angewendet.</p><p><strong>Für HR:</strong> Kanäle nach Kosten pro qualifizierter Bewerbung bewerten und Budget gezielt verteilen.</p></div></article>
-        <article class="card"><div class="body"><p class="label">04 · KI &amp; Automatisierung</p><h3>Prozesse entlasten</h3><p><strong>Aus der Praxis:</strong> Claude Code, Automatisierungen und API&#8209;Anbindungen.</p><p><strong>Für HR:</strong> Wiederkehrende Abläufe automatisieren, etwa Entwürfe für Stellenanzeigen – unter Beachtung des Datenschutzes.</p></div></article>
-      </div>
-      <article class="card funnel-card">
-        <div class="body">
-          <p class="label">Beispielrechnung mit angenommenen Werten</p>
-          <h3>Recruiting-Funnel: Was kostet eine Einstellung?</h3>
-          <p>So plane ich Recruiting-Kampagnen: vom Budget über Klicks und Bewerbungen bis zur Einstellung.</p>
-          <details class="demo-toggle"><summary>Interaktive Rechnung öffnen</summary>
-          <div class="funnel" id="funnel-demo">
-            <div class="funnel-inputs">
-              <label>Budget (€) <input type="number" min="0" step="50" value="1000" data-f="budget"></label>
-              <label>Kosten pro Klick (€) <input type="number" min="0.05" step="0.05" value="0.80" data-f="cpc"></label>
-              <label>Bewerbungsquote (%) <input type="number" min="0" max="100" step="0.5" value="4" data-f="apply"></label>
-              <label>Einladung zum Gespräch (%) <input type="number" min="0" max="100" step="1" value="25" data-f="invite"></label>
-              <label>Einstellungsquote (%) <input type="number" min="0" max="100" step="1" value="30" data-f="hire"></label>
-            </div>
-            <ol class="funnel-steps">
-              <li><span>Klicks</span><b data-out="clicks"></b></li>
-              <li><span>Bewerbungen</span><b data-out="apps"></b></li>
-              <li><span>Gespräche</span><b data-out="talks"></b></li>
-              <li class="hit"><span>Einstellungen</span><b data-out="hires"></b></li>
-            </ol>
-            <div class="report"><h4 class="label">Kennzahlen</h4><p role="status" data-out="kpi"></p></div>
-          </div>
-          </details>
-        </div>
-      </article>
-    </section>
 
     <section class="section" id="ausbildung">
-      <header class="head"><p class="label">05 — Ausbildung &amp; Nachweise</p><h2>Ausbildung</h2><p>Masterstudium an der BSBI Berlin (Masterarbeit ortsunabhängig), Bachelor mit ZAB-Anerkennung.</p></header>
+      <header class="head"><p class="label">04 — Ausbildung &amp; Nachweise</p><h2>Ausbildung</h2><p>Masterstudium an der BSBI Berlin (Masterarbeit ortsunabhängig), Bachelor mit ZAB-Anerkennung.</p></header>
       <div class="rows">
-        <article class="row"><p class="label">10/2025 — 04/2027</p><div><h3>M.Sc. Digital Marketing<span>University of Chichester (Großbritannien) · Studium an der BSBI Berlin</span></h3><p>Der Abschluss wird von der University of Chichester verliehen; das Studium findet an der Berlin School of Business and Innovation (BSBI), ihrer Partnerhochschule, statt. Alle Kurse sind abgeschlossen; die Masterarbeit schreibe ich ortsunabhängig. Voraussichtlicher Abschluss 04/2027. Masterarbeit: „The Integration of Generative Artificial Intelligence into SEO and Content Marketing: Opportunities and Challenges for Companies in Germany“.</p><details class="modules"><summary>Module ansehen</summary><ul class="tags"><li>Introduction to Digital Marketing</li><li>Brand Management</li><li>Digital Campaign Planning</li><li>Global Marketing</li><li>Research Methods</li><li>Customer Insight</li></ul></details></div></article>
+        <article class="row"><p class="label">10/2025 — 04/2027</p><div><h3>M.Sc. Digital Marketing<span>University of Chichester (Großbritannien) · Studium an der BSBI Berlin</span></h3><p>Alle Kurse abgeschlossen, Masterarbeit ortsunabhängig, Abschluss voraussichtlich 04/2027. Masterarbeit: „The Integration of Generative Artificial Intelligence into SEO and Content Marketing: Opportunities and Challenges for Companies in Germany“.</p><details class="modules"><summary>Module ansehen</summary><ul class="tags"><li>Introduction to Digital Marketing</li><li>Brand Management</li><li>Digital Campaign Planning</li><li>Global Marketing</li><li>Research Methods</li><li>Customer Insight</li></ul></details></div></article>
         <article class="row"><p class="label">09/2021 — 06/2025</p><div><h3>Bachelor in Politikwissenschaft und öffentlicher Verwaltung<span>Akdeniz Üniversitesi, Antalya</span></h3><p>Laut ZAB-Zeugnisbewertung einem deutschen Hochschulabschluss auf Bachelor‑Ebene gleichwertig.</p><details class="modules"><summary>Relevante Module ansehen</summary><ul class="tags"><li>Public Relations in Public Administration</li><li>Political Communication</li><li>Research Methods in Social Sciences</li><li>Political Psychology</li><li>Introduction to Economics I–II</li><li>Microeconomics</li><li>Introduction to Information Technologies</li></ul></details></div></article>
         <article class="row"><p class="label">06/2024</p><div><h3>Erasmus+-Programm (14 Tage)<span>Berlin, Wrocław, Prag</span></h3></div></article>
         <article class="row"><p class="label">2016 — 2021</p><div><h3>Hochschulreife<span>Antalya Erünal Gymnasium für Sozialwissenschaften</span></h3></div></article>
@@ -484,22 +465,22 @@ footer button.linkish:hover { color: var(--ink); }
       <h3 class="label sub-head" id="nachweise">Nachweise</h3>
       <div class="proofs">
         <div class="card telc"><div class="body"><p class="label">Sprachzertifikat · 09/2026</p><h3>telc Deutsch B2</h3><p>Volle Punktzahl in beiden produktiven Prüfungsteilen: Schreiben und Sprechen.</p>
-          <ul class="scores">
+          <details><summary>Einzelergebnisse ansehen</summary><ul class="scores">
             <li><span>Schriftlicher Ausdruck</span><b>45/45</b></li>
             <li><span>Mündliche Prüfung gesamt</span><b>75/75</b></li>
             <li><span>Über Erfahrungen sprechen</span><b>25/25</b></li>
             <li><span>Diskussion</span><b>25/25</b></li>
             <li><span>Gemeinsam etwas planen</span><b>25/25</b></li>
-          </ul></div></div>
+          </ul></details></div></div>
         <div class="card"><div class="body"><p class="label">ZAB / KMK · 03/2026</p><h3>Zeugnisbewertung</h3><p>Der Bachelorabschluss entspricht einem deutschen Hochschulabschluss auf Bachelor‑Ebene.</p></div></div>
       </div>
     </section>
 
     <section class="section" id="kompetenzen">
-      <header class="head"><p class="label">06 — Kompetenzen</p><h2>Kompetenzen</h2><p>KI, Marketing, Content-Produktion, E-Commerce, Software und Sprachen.</p></header>
+      <header class="head"><p class="label">05 — Kompetenzen</p><h2>Kompetenzen</h2><p>KI, Marketing, Content-Produktion, E-Commerce, Software und Sprachen.</p></header>
       <div class="skills">
         <div class="card skill-wide"><div class="body"><p class="label">KI &amp; Automatisierung</p><ul><li>Claude Code (fortgeschritten)</li><li>Skills, Plugins, MCP &amp; Hooks</li><li>Prompt Engineering</li><li>KI‑gestützte Kampagnenanalyse</li><li>KI‑gestützte Content-Erstellung</li></ul></div></div>
-        <div class="card"><div class="body"><p class="label">Marketing</p><ul><li>Meta Ads</li><li>Google Ads</li><li>Social‑Media‑Strategie</li><li>Redaktionsplanung</li><li>Content‑Marketing</li><li>Google Analytics 4 &amp; A/B‑Tests</li><li>SEO &amp; GEO (Generative Engine Optimization)</li></ul></div></div>
+        <div class="card"><div class="body"><p class="label">Marketing</p><ul><li>Meta Ads</li><li>Google Ads</li><li>Social‑Media‑Strategie</li><li>Redaktionsplanung</li><li>Content‑Marketing</li><li>Google Analytics 4 &amp; Search Console</li><li>Looker Studio, PageSpeed, Trends</li><li>A/B‑Tests</li><li>SEO &amp; GEO (Generative Engine Optimization)</li></ul></div></div>
         <div class="card"><div class="body"><p class="label">Content-Produktion</p><ul><li>Videoschnitt (CapCut)</li><li>Kurzvideos &amp; Reels</li><li>Livestreams</li><li>Grafikdesign (Canva)</li><li>Webdesign</li></ul></div></div>
         <div class="card"><div class="body"><p class="label">E-Commerce</p><ul><li>Shopify</li><li>Shop-Aufbau</li><li>Produktpflege</li><li>Warenwirtschaft (Wawi)</li><li>API‑Anbindungen</li></ul></div></div>
         <div class="card"><div class="body"><p class="label">Software &amp; IT</p><ul><li>Microsoft Office</li><li>Python</li><li>SQL</li><li>REST-APIs</li></ul></div></div>
