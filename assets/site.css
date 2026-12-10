@@ -479,3 +479,8 @@ h1 { font-size: clamp(3rem, 7vw, 6.6rem); }
   .sync2 .wire i { left: -1px; top: -30%; width: 4px; height: 30%; animation-name: flowv; }
 }
 @keyframes flowv { to { top: 110%; } }
+/* subpages */
+.page-head h1 { font-size: clamp(3rem, 8vw, 6rem); letter-spacing: -.05em; line-height: .95; }
+.page-head h1::after { content: "."; color: var(--accent); }
+.js .row.rv { transform: translateY(20px); }
+.row:hover { background: #0a0a0a; }

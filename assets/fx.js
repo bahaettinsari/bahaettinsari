@@ -1,6 +1,8 @@
 (() => {
   // Homepage effects: spotlight hover, count-up numbers, funnel bars. All optional; content is complete without JS.
   document.documentElement.classList.add('js');
+  // Subpages: give plain cards and rows the same hover glow and scroll reveal as the homepage tiles.
+  document.querySelectorAll('main .card:not(.contact):not(.now), main .row, .page-head').forEach(el => { el.classList.add('rv'); if (el.matches('.card')) el.classList.add('spot'); });
   for (const el of document.querySelectorAll('.spot')) {
     el.addEventListener('pointermove', e => {
       const r = el.getBoundingClientRect();
