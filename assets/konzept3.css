@@ -36,11 +36,11 @@
 .lp-b { display: grid; gap: .5rem; margin: 1.2rem 0; }
 .lp-b li { padding-left: 1.6rem; position: relative; font-size: .95rem; }
 .lp-b li::before { content: "✓"; position: absolute; left: 0; display: grid; place-items: center; width: 1.15rem; height: 1.15rem; border-radius: 50%; background: #22c3a6; color: #fff; font-size: .7rem; font-weight: 800; top: .15rem; }
-.lp-proof { padding: .8rem 1rem; border-left: 3px solid #22c3a6; background: #fff; font-style: italic; color: #13212c !important; } .lp-proof span { font-style: normal; color: #8a96a0; font-size: .8rem; }
+.lp-proof { padding: .8rem 1rem; border-left: 3px solid #22c3a6; background: #fff; font-style: italic; color: #13212c !important; } .lp-proof span { font-style: normal; color: #5d6973; font-size: .8rem; }
 .lp-form { align-self: start; display: grid; gap: .6rem; padding: 1.4rem; border-radius: .9rem; background: #fff; box-shadow: 0 20px 40px -20px #13212c55; border: 1px solid #e3e9ee; }
-.lp-form .in { padding: .75rem .85rem; border: 1px solid #cfd8df; border-radius: .5rem; font-size: .85rem; color: #8a96a0; }
-.go2 { display: grid; place-items: center; height: 3rem; border-radius: .5rem; background: #22c3a6; color: #fff; font-weight: 700; }
-.lp-form small { text-align: center; font-size: .75rem; color: #8a96a0; }
+.lp-form .in { padding: .75rem .85rem; border: 1px solid #cfd8df; border-radius: .5rem; font-size: .85rem; color: #5d6973; }
+.go2 { display: grid; place-items: center; height: 3rem; border-radius: .5rem; background: #0d7a66; color: #fff; font-weight: 700; }
+.lp-form small { text-align: center; font-size: .75rem; color: #5d6973; }
 .lf { display: grid; gap: .6rem; padding: 1.4rem; border-bottom: 1px solid var(--line); }
 .lf div { width: var(--w); min-width: 15rem; display: grid; grid-template-columns: auto auto 1fr; align-items: baseline; gap: .8rem; padding: .9rem 1.1rem; border-radius: .7rem; background: linear-gradient(90deg, #142334, #0f1720); border: 1px solid #22344a; transform-origin: left; }
 .lf b { font-size: 1.6rem; font-weight: 650; letter-spacing: -.04em; } .lf span { font-weight: 600; }
