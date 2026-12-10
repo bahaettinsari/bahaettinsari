@@ -59,6 +59,14 @@
 @media (max-width: 640px) {
   .li-grid, .tl { grid-template-columns: minmax(0, 1fr); }
   .lf div { min-width: 0; width: 100% !important; grid-template-columns: auto 1fr; } .lf em { grid-column: 1 / -1; justify-self: start; text-align: left; }
-  .cluster { overflow-x: auto; } .cluster svg { min-width: 640px; }
+
 }
 .d-bars li { grid-template-columns: 9.5rem minmax(0, 1fr) 4.2rem; } @media (max-width: 640px) { .d-bars li { grid-template-columns: 7rem minmax(0, 1fr) 4rem; } }
+.cl-list { display: none; }
+@media (max-width: 640px) {
+  .cluster svg { display: none; }
+  .cl-list { display: grid; gap: .4rem; padding-left: 1rem; border-left: 2px solid var(--line-2); }
+  .cl-list li { display: flex; justify-content: space-between; gap: .5rem; padding: .6rem .8rem; border-radius: .5rem; background: #111; font-size: .88rem; }
+  .cl-list li span { font: 500 .68rem var(--mono); color: var(--muted); }
+  .cl-list .pill { margin-left: -1.6rem; background: var(--accent); color: #0a0a0a; font-weight: 700; } .cl-list .pill span { color: #33400a; }
+}
