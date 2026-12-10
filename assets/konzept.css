@@ -47,7 +47,7 @@
 .ig-act { display: flex; gap: 1rem; padding: .7rem .6rem .3rem; font-size: 1.05rem; }
 .phone figcaption { padding: 0 .6rem .8rem; font-size: .82rem; color: #c9c9c9; line-height: 1.45; }
 .phone figcaption b { color: var(--ink); margin-right: .3rem; }
-.pillar { display: block; margin-top: .5rem; font: 500 .7rem var(--mono); color: #C8553D; }
+.pillar { display: block; margin-top: .5rem; font: 500 .7rem var(--mono); color: #E07A62; }
 
 /* calendar */
 .cal { display: grid; gap: .4rem; overflow-x: auto; }

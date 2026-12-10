@@ -10,12 +10,12 @@
 .pdp-info { display: grid; gap: .8rem; align-content: start; }
 .pdp-brand { font: 800 .9rem var(--mono); letter-spacing: .1em; }
 .pdp-info h3 { font-size: clamp(1.6rem, 3vw, 2.3rem); letter-spacing: -.04em; color: #1a1a1a; }
-.stars { color: #FF6B3D; letter-spacing: .1em; } .stars span { color: #555; letter-spacing: 0; font-size: .85rem; } .stars em { color: #999; }
+.stars { color: #FF6B3D; letter-spacing: .1em; } .stars span { color: #555; letter-spacing: 0; font-size: .85rem; } .stars em { color: #666; }
 .price2 { font-size: 1.6rem; font-weight: 700; } .price2 span { display: block; font-size: .8rem; font-weight: 400; color: #666; }
 .pdp-l { font: 600 .75rem var(--mono); text-transform: uppercase; letter-spacing: .08em; color: #666; }
 .sizes { display: flex; gap: .5rem; }
 .sizes span { display: grid; place-items: center; width: 2.8rem; height: 2.8rem; border-radius: .5rem; border: 1px solid #ccc; font-weight: 600; }
-.sizes .on { border: 2px solid #1a1a1a; } .sizes .off { color: #bbb; text-decoration: line-through; }
+.sizes .on { border: 2px solid #1a1a1a; } .sizes .off { color: #767676; text-decoration: line-through; }
 .buy { display: grid; place-items: center; height: 3.2rem; border-radius: .6rem; background: #1a1a1a; color: #fff; font-weight: 600; }
 .pay { text-align: center; font-size: .8rem; color: #666; }
 .trust { display: grid; gap: .45rem; padding-top: .8rem; border-top: 1px solid #e5e5e5; }
