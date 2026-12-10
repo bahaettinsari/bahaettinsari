@@ -297,3 +297,20 @@ footer button.linkish:hover { color: var(--ink); }
 a.card:hover, .pages a.card:hover { border-color: var(--accent); transform: translateY(-2px); }
 .pages a.card { transition: border-color .2s, transform .2s var(--ease); }
 ::selection { background: #2B47D933; }
+
+/* --- homepage: offer + case --- */
+.offer { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 15rem), 1fr)); gap: 1rem; }
+.offer .label { color: var(--accent); }
+.offer h3 { margin: .35rem 0 .5rem; font-size: 1.15rem; }
+.offer p:not(.label) { color: var(--muted); font-size: .95rem; }
+.case { display: grid; grid-template-columns: minmax(0, 1.3fr) minmax(0, 1fr); overflow: hidden; border-color: #2B47D933; }
+.case .body { display: grid; gap: 1rem; align-content: start; padding: clamp(1.5rem, 4vw, 2.6rem); }
+.case h2 { font-size: clamp(1.7rem, 3.6vw, 2.5rem); letter-spacing: -.035em; line-height: 1.05; }
+.case p:not(.label) { color: var(--muted); }
+.case .btn { justify-self: start; }
+.case-kpis { display: grid; grid-template-columns: 1fr 1fr; gap: 1px; background: #ffffff2e; margin: 0; }
+.case-kpis div { display: grid; align-content: center; gap: .3rem; padding: 1.4rem; background: var(--accent); color: #fff; }
+.case-kpis .label { color: #dfe4ff; }
+.case-kpis dd { margin: 0; font-size: clamp(1.6rem, 3.2vw, 2.2rem); font-weight: 600; letter-spacing: -.03em; }
+.offer-sec + .section { padding-top: clamp(2.5rem, 6vw, 4rem); }
+@media (max-width: 760px) { .case { grid-template-columns: minmax(0, 1fr); } }
