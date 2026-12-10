@@ -380,49 +380,14 @@ footer button.linkish:hover { color: var(--ink); }
 
         <article class="card wide"><div class="body"><p class="label">Neva Kunstakademie · Website</p><h3>Website der Kunstakademie</h3><p>Konzeption, Gestaltung und Umsetzung der Website: Kursangebot, Chor und Orchester, Zertifikate, Programmfinder, FAQ und Kontakt – als zentrale Anlaufstelle für die Anfragen aus den Social-Media- und Ads-Kampagnen.</p><p><a class="btn" href="https://nevasanatakademi.com/" target="_blank" rel="noopener">nevasanatakademi.com ansehen (türkischsprachig)</a></p><div class="tags"><span>Webdesign</span><span>Konzeption</span><span>Conversion</span></div></div></article>
 
-        <article class="card split">
-          <div class="body">
-            <p class="label">E-Commerce · Berliner Einzelhändler · laufend</p>
-            <h3>Shopify × Warenwirtschaft</h3>
-            <p>Aufbau eines Onlineshops für ein lokales Einzelhandelsgeschäft in Berlin und Anbindung der Warenwirtschaft (Wawi) über eine API-Schnittstelle an Shopify.</p>
-            <details><summary>Integration, ERP und Preisvergleich ansehen</summary><p><strong>Integration:</strong> Der API‑Connector verbindet Shopify und die Warenwirtschaft, damit Bestände im Shop aktuell bleiben.</p><p><strong>ERP:</strong> Eigenentwicklung (Frontend und Backend) für die Bestellabwicklung – vom Lagerbestand bis zum Rechnungsversand.</p><p><strong>Preisvergleich:</strong> Lieferanten-APIs liefern Einkaufspreise, die über den Barcode artikelgenau verglichen werden.</p></details>
-          </div>
-          <figure class="sync" aria-labelledby="sync-title">
-            <figcaption><span class="label">Datenfluss · Beispiel</span><strong id="sync-title">Bestandsabgleich</strong></figcaption>
-            <ol>
-              <li><span class="sync-index" aria-hidden="true">01</span><div><strong>Warenwirtschaft</strong><small>Quelldaten · Lagerbestand</small></div><span class="sync-value"><b data-stock-view="warehouse">12</b> Stk.</span></li>
-              <li><span class="sync-index" aria-hidden="true">02</span><div><strong>REST-API</strong><small>Überträgt die Bestandsänderung</small></div><span class="sync-value sync-state" data-stock-view="status">Bereit</span></li>
-              <li><span class="sync-index" aria-hidden="true">03</span><div><strong>Onlineshop</strong><small>Zielsystem · verfügbarer Bestand</small></div><span class="sync-value"><b data-stock-view="shop">12</b> Stk.</span></li>
-            </ol>
-            <div class="demo" id="lager-demo"><p class="label">Demo mit Beispieldaten</p><p>Warenlager: <output id="lager-zahl">12</output> · Onlineshop: <output id="shop-zahl">12</output></p><button type="button" class="btn" id="lager-aktion">Bestand aktualisieren</button><p id="lager-status" role="status">Beide Bestände sind synchron.</p></div>
-          </figure>
-        </article>
+        <article class="card wide"><div class="body"><p class="label">E-Commerce · Berliner Einzelhändler · laufend</p><h3>Shopify-Shop mit Warenwirtschaft</h3><p>Aufbau eines Onlineshops für ein lokales Geschäft in Berlin: Shopify mit API-Anbindung der Warenwirtschaft, dazu ein eigenes ERP für die Bestellabwicklung und ein Preisvergleich für Einkaufspreise.</p><div class="tags"><span>Shopify</span><span>REST-API</span><span>Warenwirtschaft</span></div></div></article>
 
-        <article class="card wide"><div class="body"><p class="label">Employer Branding &amp; Recruiting-Marketing</p><h3>Marketing-Know-how für HR</h3><p>Bei der Neva Kunstakademie habe ich zusätzlich die Personaladministration unterstützt (Personaldaten, Gehaltsübersicht, Leistungsbeurteilungen). Content, Ads und Kanal-Auswertung lassen sich direkt auf Employer Branding und Recruiting übertragen.</p><details class="demo-toggle"><summary>Recruiting-Funnel berechnen (Beispielwerte)</summary>
-          <div class="funnel" id="funnel-demo">
-            <div class="funnel-inputs">
-              <label>Budget (€) <input type="number" min="0" step="50" value="1000" data-f="budget"></label>
-              <label>Kosten pro Klick (€) <input type="number" min="0.05" step="0.05" value="0.80" data-f="cpc"></label>
-              <label>Bewerbungsquote (%) <input type="number" min="0" max="100" step="0.5" value="4" data-f="apply"></label>
-              <label>Einladung zum Gespräch (%) <input type="number" min="0" max="100" step="1" value="25" data-f="invite"></label>
-              <label>Einstellungsquote (%) <input type="number" min="0" max="100" step="1" value="30" data-f="hire"></label>
-            </div>
-            <ol class="funnel-steps">
-              <li><span>Klicks</span><b data-out="clicks"></b></li>
-              <li><span>Bewerbungen</span><b data-out="apps"></b></li>
-              <li><span>Gespräche</span><b data-out="talks"></b></li>
-              <li class="hit"><span>Einstellungen</span><b data-out="hires"></b></li>
-            </ol>
-            <div class="report"><h4 class="label">Kennzahlen</h4><p role="status" data-out="kpi"></p></div>
-          </div>
-          </details><div class="tags"><span>Employer Branding</span><span>Recruiting-Ads</span><span>Kosten pro Bewerbung</span></div></div></article>
         <article class="card wide"><div class="body"><p class="label">Erklärseite · Marketing &amp; Analytics</p><h3>Marketing mit Daten: messen statt raten.</h3><p>Was unterscheidet einen Betrieb, der misst, von einem, der rät? Modellvergleich mit Funnel- und CPA-Grafiken, Überblick über GA4, Search Console, PageSpeed, Trends und Looker Studio – plus interaktiver Kampagnenrechner.</p><p><a class="btn" href="marketing-mit-daten.html">Erklärseite öffnen</a></p><div class="tags"><span>GA4</span><span>Tracking</span><span>KPIs</span><span>Looker Studio</span></div></div></article>
       </div>
     </section>
 
     <section class="section" id="ki">
       <header class="head"><p class="label">03 — Angewandte KI</p><h2>Angewandte KI</h2><p>Für Marketing, Analyse und Softwareentwicklung.</p></header>
-      <p class="lead">Ich nutze KI, um Kampagnendaten auszuwerten, Anzeigenvarianten zu entwickeln und A/B‑Tests vorzubereiten. In der Softwareentwicklung setze ich KI für Prototypen, Automatisierung und Code‑Reviews ein – die Ergebnisse prüfe ich immer selbst.</p>
       <article class="card ai-card">
         <div class="body">
           <p class="label">Schwerpunkt</p>
@@ -430,24 +395,6 @@ footer button.linkish:hover { color: var(--ink); }
           <p>Ich arbeite mit Claude Code als agentischem Werkzeug: Aufgaben planen, Code schreiben und prüfen, Abläufe automatisieren. Dafür richte ich die Umgebung selbst ein, mit Skills, Plugins, MCP-Servern und Hooks.</p>
           <p><strong>Beispiel:</strong> Diese Website habe ich mit Claude Code gestaltet und umgesetzt.</p>
           <div class="tags"><span>Claude Code</span><span>Skills &amp; Plugins</span><span>MCP-Server</span><span>Hooks</span><span>Prompt Engineering</span><span>KI‑gestützte Analyse</span></div>
-        </div>
-      </article>
-      <article class="card">
-        <div class="body">
-          <p class="label">Demo mit Beispieldaten</p>
-          <h3>Vom Anzeigenvergleich zum Testplan</h3>
-          <p>Ein Beispiel dafür, wie ich KI‑gestützte Analysen prüfe und in Entscheidungen übersetze.</p>
-          <details class="demo-toggle"><summary>Interaktive Demo öffnen</summary>
-          <div class="lab" id="anzeigen-demo">
-            <div class="lab-head"><p><strong>12.000 Impressionen</strong> pro Anzeige</p><button type="button" class="btn" data-ad-reset>Beispiel zurücksetzen</button></div>
-            <div class="ab">
-              <fieldset data-ad><legend>Anzeige A</legend><label>Klicks <input type="number" min="0" max="12000" value="180" data-clicks></label><label>Qualifizierte Anfragen <input type="number" min="0" max="180" value="18" data-leads></label><output></output><div class="bar" aria-hidden="true"><i></i></div></fieldset>
-              <fieldset data-ad><legend>Anzeige B</legend><label>Klicks <input type="number" min="0" max="12000" value="240" data-clicks></label><label>Qualifizierte Anfragen <input type="number" min="0" max="240" value="12" data-leads></label><output></output><div class="bar" aria-hidden="true"><i></i></div></fieldset>
-            </div>
-            <div class="report"><h4 class="label">Entscheidungsbericht</h4><p id="anzeigen-status" role="status"></p></div>
-            <details><summary>So würde ich den nächsten Test aufsetzen</summary><p>Nur die Überschrift ändern, die Zielgruppe zufällig aufteilen und vorab Kosten pro qualifizierter Anfrage als primäre Kennzahl festlegen. KI unterstützt bei Varianten und Auswertung. Ich prüfe Datenqualität und Empfehlung vor der Entscheidung.</p></details>
-          </div>
-          </details>
         </div>
       </article>
     </section>
@@ -522,87 +469,6 @@ footer button.linkish:hover { color: var(--ink); }
     el.classList.add('reveal');
     io.observe(el);
   }
-})();
-</script>
-<script>
-(() => {
-  const demo = document.querySelector('#anzeigen-demo');
-  const cards = [...demo.querySelectorAll('[data-ad]')];
-  const percent = new Intl.NumberFormat('de-DE', {style:'percent',maximumFractionDigits:2});
-  function updateAds() {
-    const values = cards.map(card => {
-      const clicks = card.querySelector('[data-clicks]');
-      const leads = card.querySelector('[data-leads]');
-      const c = Math.min(12000,Math.max(0,Math.trunc(Number(clicks.value))));
-      const l = Math.min(c,Math.max(0,Math.trunc(Number(leads.value))));
-      leads.max = c;
-      if (Number(leads.value) > c) leads.value = c;
-      card.querySelector('output').value = 'Klickrate: ' + percent.format(c/12000) + ' · Anfragen je Impression: ' + percent.format(l/12000);
-      return {clicks:c,leads:l};
-    });
-    const maxLeads = Math.max(1, ...values.map(row => row.leads));
-    cards.forEach((card,i) => card.style.setProperty('--ad-share',(100*values[i].leads/maxLeads)+'%'));
-    const [a,b] = values;
-    const lead = a.leads === b.leads
-      ? 'Beide Anzeigen erzielen gleich viele qualifizierte Anfragen (' + a.leads + ').'
-      : (a.leads > b.leads ? 'Anzeige A' : 'Anzeige B') + ' erzielt ' + Math.abs(a.leads-b.leads) + ' qualifizierte Anfragen mehr.';
-    const clicks = a.clicks === b.clicks ? ' Die Klickzahlen sind gleich.' : ' Mehr Klicks: Anzeige ' + (a.clicks > b.clicks ? 'A.' : 'B.');
-    document.querySelector('#anzeigen-status').textContent = lead + clicks + ' Vor einer Budgetentscheidung: Werbekosten und Vergleichbarkeit der Ausspielung prüfen.';
-  }
-  demo.addEventListener('input',updateAds);
-  demo.querySelector('[data-ad-reset]').addEventListener('click',() => {
-    demo.querySelectorAll('input').forEach(input => { input.value = input.defaultValue; });
-    updateAds();
-  });
-  updateAds();
-  const button = document.querySelector('#lager-aktion');
-  const warehouse = document.querySelector('#lager-zahl');
-  const shop = document.querySelector('#shop-zahl');
-  const status = document.querySelector('#lager-status');
-  const diagram = document.querySelector('.sync');
-  const show = (key, value) => { diagram.querySelector('[data-stock-view="'+key+'"]').textContent = value; };
-  button.addEventListener('click',() => {
-    button.disabled = true;
-    warehouse.value = Number(warehouse.value) === 12 ? 8 : 12;
-    diagram.dataset.sync = 'sending';
-    show('warehouse',warehouse.value);
-    show('status','Überträgt…');
-    status.textContent = 'Warenlager → REST-API: Bestandsänderung wird übertragen.';
-    setTimeout(() => {
-      shop.value = warehouse.value;
-      diagram.dataset.sync = 'done';
-      show('shop',shop.value);
-      show('status','✓ OK');
-      status.textContent = 'REST-API → Onlineshop: Bestand synchronisiert (' + shop.value + ' Stück).';
-      button.disabled = false;
-    },650);
-  });
-})();
-</script>
-<script>
-(() => {
-  // Recruiting funnel example: budget -> clicks -> applications -> interviews -> hires
-  const box = document.querySelector('#funnel-demo');
-  const num = new Intl.NumberFormat('de-DE', {maximumFractionDigits: 1});
-  const eur = new Intl.NumberFormat('de-DE', {style: 'currency', currency: 'EUR', maximumFractionDigits: 0});
-  const val = (k, max) => Math.min(max, Math.max(0, Number(box.querySelector('[data-f="' + k + '"]').value) || 0));
-  const out = (k, v) => { box.querySelector('[data-out="' + k + '"]').textContent = v; };
-  function update() {
-    const budget = val('budget', 1e7), cpc = Math.max(0.05, val('cpc', 1000));
-    const clicks = budget / cpc;
-    const apps = clicks * val('apply', 100) / 100;
-    const talks = apps * val('invite', 100) / 100;
-    const hires = talks * val('hire', 100) / 100;
-    out('clicks', num.format(Math.round(clicks)));
-    out('apps', num.format(Math.round(apps)));
-    out('talks', num.format(Math.round(talks)));
-    out('hires', hires >= 1 ? '≈ ' + Math.round(hires) : num.format(hires));
-    out('kpi', apps > 0
-      ? 'Kosten pro Bewerbung: ' + eur.format(budget / apps) + (hires > 0 ? ' · Kosten pro Einstellung: ' + eur.format(budget / hires) : '') + '. Die Quoten sind Annahmen – in einer echten Kampagne ersetze ich sie durch gemessene Werte.'
-      : 'Mit diesen Werten entstehen keine Bewerbungen. Bitte Budget oder Quoten anpassen.');
-  }
-  box.addEventListener('input', update);
-  update();
 })();
 </script>
 <script>
