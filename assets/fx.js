@@ -1,6 +1,11 @@
 (() => {
   // Homepage effects: spotlight hover, count-up numbers, funnel bars. All optional; content is complete without JS.
   document.documentElement.classList.add('js');
+  // Rotating hero word: size the box to each word (in em, so it survives resizes) to avoid a gap after shorter words.
+  document.fonts.ready.then(() => document.querySelectorAll('.rot').forEach(r => {
+    const fs = parseFloat(getComputedStyle(r).fontSize);
+    [...r.children].slice(0, 3).forEach((el, i) => { const g = document.createRange(); g.selectNodeContents(el); r.style.setProperty('--w' + i, (g.getBoundingClientRect().width / fs).toFixed(3) + 'em'); });
+  }));
   // Subpages: give plain cards and rows the same hover glow and scroll reveal as the homepage tiles.
   document.querySelectorAll('main .card:not(.contact):not(.now), main .row, .page-head').forEach(el => { el.classList.add('rv'); if (el.matches('.card')) el.classList.add('spot'); });
   const resets = []; // cached rects go stale on scroll

@@ -396,6 +396,9 @@ main { position: relative; }
 @keyframes rot { 0%, 28% { transform: translateY(0); } 33%, 61% { transform: translateY(-100%); } 66%, 95% { transform: translateY(-200%); } 100% { transform: translateY(-300%); } }
 .rot span { grid-area: auto; }
 .rot { display: inline-flex; flex-direction: column; }
+/* width follows the visible word (vars set in fx.js); without JS it stays at the widest word */
+.rot { --pad: .08em; padding-inline: var(--pad); margin-inline: calc(var(--pad) * -1); width: calc(var(--w0) + 2 * var(--pad)); animation: rotw 9s cubic-bezier(.7,0,.3,1) infinite; }
+@keyframes rotw { 0%, 28% { width: calc(var(--w0) + 2 * var(--pad)); } 33%, 61% { width: calc(var(--w1) + 2 * var(--pad)); } 66%, 95% { width: calc(var(--w2) + 2 * var(--pad)); } 100% { width: calc(var(--w0) + 2 * var(--pad)); } }
 
 /* hero entrance */
 .hero > div > * { animation: up .9s var(--ease) both; }
@@ -449,12 +452,12 @@ h1 { font-size: clamp(3.2rem, 8.4vw, 7.6rem); }
 @media (max-width: 900px) { .f1 { left: -.5rem; } .f2, .f3 { right: -.5rem; } }
 @media (max-width: 640px) { .float { display: none; } .ana { grid-template-columns: 6rem minmax(0, 1fr); } .sync2 { flex-wrap: wrap; } .sync2 .wire { min-width: 1.5rem; } }
 @media (prefers-reduced-motion: reduce) {
-  .rot span, .hero > div > *, .card-wrap, .float, .sync2 .wire i { animation: none !important; }
+  .rot, .rot span, .hero > div > *, .card-wrap, .float, .sync2 .wire i { animation: none !important; }
   .js .rv, .js .rvh, .js .rowlinks a { opacity: 1; transform: none; transition: none; }
   .js .draw .line { stroke-dashoffset: 0; transition: none; }
   .js .spark .area, .js .spark circle { opacity: 1; }
 }
-.rot span { display: block; height: 1.15em; line-height: 1.15em; }
+.rot span { display: block; height: 1.15em; line-height: 1.15em; white-space: nowrap; }
 /* v2 fixes */
 h1 { font-size: clamp(3rem, 7vw, 6.6rem); }
 .f1 { left: -1.6rem; top: -1.1rem; } .f2 { right: -1.2rem; top: -1.1rem; } .f3 { right: 2rem; bottom: -1.1rem; top: auto; }
