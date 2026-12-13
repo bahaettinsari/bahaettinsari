@@ -1,5 +1,5 @@
 /* Startseite im hellen Theme: Hero mit Mockup-Collage, Ablauf, Ergebnis, Über mich, Kontakt */
-.h-hero { display: grid; grid-template-columns: minmax(0, 1.05fr) minmax(0, .95fr); gap: 3rem; align-items: center; padding: clamp(3rem, 7vw, 6rem) 0 2rem; }
+.h-hero { display: grid; grid-template-columns: minmax(0, 1.05fr) minmax(0, .95fr); gap: 3rem; align-items: start; padding: clamp(1.5rem, 3vw, 2.5rem) 0 2rem; }
 .h-hero h1 { font-family: var(--serif); font-size: clamp(2.6rem, 5.6vw, 4.6rem); line-height: 1.02; letter-spacing: -.02em; margin: 1rem 0 1.2rem; }
 .h-hero h1 em { font-style: italic; color: var(--accent); }
 .h-hero .sub { color: var(--muted); font-size: 1.15rem; max-width: 34rem; }
@@ -61,10 +61,14 @@
 
 /* Abschnittsköpfe einspaltig, wie auf den Fallseiten */
 .h-hero ~ .section .head { grid-template-columns: 1fr; max-width: 52rem; }
-/* Wechselnde Wörter im Hero: sichtbar → messbar → spürbar */
-.wrot { display: inline-grid; vertical-align: baseline; }
-.wrot span { grid-area: 1 / 1; opacity: 0; animation: wrot 6s cubic-bezier(.7,0,.3,1) infinite; }
+/* Wechselnde Wörter im Hero: Walze, sichtbar → messbar → spürbar, alle 2 s */
+.wrot { display: inline-grid; vertical-align: baseline; clip-path: inset(.02em -.3em -.22em); }
+.wrot span { grid-area: 1 / 1; transform: translateY(135%); animation: wrot 6s infinite; }
 .wrot span:nth-child(2) { animation-delay: 2s; }
 .wrot span:nth-child(3) { animation-delay: 4s; }
-@keyframes wrot { 0% { opacity: 0; transform: translateY(.35em); } 5%, 30% { opacity: 1; transform: none; } 35%, 100% { opacity: 0; transform: translateY(-.35em); } }
-@media (prefers-reduced-motion: reduce) { .wrot span { animation: none; } .wrot span:first-child { opacity: 1; } }
+@keyframes wrot {
+  0% { transform: translateY(135%); animation-timing-function: cubic-bezier(.2,.8,.2,1); }
+  8%, 33% { transform: translateY(0); animation-timing-function: cubic-bezier(.6,0,.8,.2); }
+  40%, 100% { transform: translateY(-135%); }
+}
+@media (prefers-reduced-motion: reduce) { .wrot span { animation: none; } .wrot span:first-child { transform: none; } }
