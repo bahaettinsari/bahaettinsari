@@ -50,3 +50,6 @@ body { background: var(--bg); }
 .row:hover { background: var(--surface); }
 [data-sync="sending"] li:nth-child(2) { background: var(--surface-2); }
 [data-sync="done"] li:nth-child(3) { background: var(--accent-soft); }
+/* Fließtext-Links sichtbar machen (globales a hat keinen Unterstrich) */
+.bullets a, .row h3 span a { text-decoration: underline; text-decoration-color: var(--accent); text-decoration-thickness: 1.5px; text-underline-offset: 3px; }
+.bullets a:hover, .row h3 span a:hover { color: var(--accent); }
