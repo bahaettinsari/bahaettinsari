@@ -44,6 +44,8 @@ body { background: var(--bg); }
 .skill-wide li { background: var(--accent-soft); color: var(--ink); }
 .kpi-card { background: var(--surface); }
 .kpi-card.acc { background: var(--accent); color: var(--on-accent); }
+.kpi-card.acc .label { color: var(--on-accent); }
+.flow li.hit .step { color: var(--on-accent); }
 .spot:hover { border-color: var(--line-2); }
 .row:hover { background: var(--surface); }
 [data-sync="sending"] li:nth-child(2) { background: var(--surface-2); }
