@@ -61,3 +61,10 @@
 
 /* Abschnittsköpfe einspaltig, wie auf den Fallseiten */
 .h-hero ~ .section .head { grid-template-columns: 1fr; max-width: 52rem; }
+/* Wechselnde Wörter im Hero: sichtbar → messbar → spürbar */
+.wrot { display: inline-grid; vertical-align: baseline; }
+.wrot span { grid-area: 1 / 1; opacity: 0; animation: wrot 6s cubic-bezier(.7,0,.3,1) infinite; }
+.wrot span:nth-child(2) { animation-delay: 2s; }
+.wrot span:nth-child(3) { animation-delay: 4s; }
+@keyframes wrot { 0% { opacity: 0; transform: translateY(.35em); } 5%, 30% { opacity: 1; transform: none; } 35%, 100% { opacity: 0; transform: translateY(-.35em); } }
+@media (prefers-reduced-motion: reduce) { .wrot span { animation: none; } .wrot span:first-child { opacity: 1; } }
