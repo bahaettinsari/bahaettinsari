@@ -81,7 +81,7 @@
   linear-gradient(35deg, transparent 60%, #fde68a 60% 64%, transparent 64%), #e8eef2; }
 .mk-maps .m-pin { position: absolute; left: 50%; top: 42%; width: 1.4rem; aspect-ratio: 1; transform: translate(-50%, -100%) rotate(-45deg); border-radius: 50% 50% 50% 0; background: #ea4335; box-shadow: 0 3px 8px #0004; }
 .mk-maps .m-body { padding: .85rem; display: grid; gap: .45rem; }
-.mk-maps h4 { font-size: 16px; font-weight: 600; }
+.mk-maps h4, .mk-maps .m-h4 { display: block; font-size: 16px; font-weight: 600; }
 .mk-maps .m-stars { color: #f59e0b; letter-spacing: 1px; }
 .mk-maps .m-acts { display: grid; grid-template-columns: repeat(4, 1fr); gap: .3rem; text-align: center; font-size: 10.5px; color: #1a73e8; padding: .3rem 0; border-block: 1px solid var(--pl); }
 .mk-maps .m-acts i { display: block; width: 1.9rem; height: 1.9rem; margin: 0 auto .2rem; border-radius: 50%; border: 1px solid #c6dafc; font-style: normal; line-height: 1.85rem; }
