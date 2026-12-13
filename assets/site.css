@@ -191,6 +191,7 @@ fieldset output { font-size: .76rem; color: var(--muted); }
 .scores li { display: flex; justify-content: space-between; gap: 1rem; padding: .7rem 0; border-bottom: 1px solid var(--line); color: var(--muted); font-size: .92rem; }
 .scores b { font: 500 .95rem var(--mono); color: var(--accent); }
 .proofs h3 { font-size: 1.2rem; }
+.proof-stack { display: grid; gap: 1rem; }
 .note { margin-top: 1.2rem; color: var(--muted); }
 .note a { color: var(--ink); border-bottom: 1px solid var(--line-2); transition: border-color .2s; }
 .note a:hover { border-color: var(--accent); }
