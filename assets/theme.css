@@ -1,0 +1,50 @@
+/* Helles, warmes Theme (Konzept „Agentur-Schaufenster“). Wird NACH site.css geladen und überschreibt dessen dunkle Werte. */
+:root {
+  color-scheme: light;
+  --bg: #F6F3EE;
+  --surface: #FFFFFF;
+  --surface-2: #EFEAE2;
+  --ink: #1B1A17;
+  --muted: #5F5A52;
+  --line: #E4DDD2;
+  --line-2: #D3CABC;
+  --accent: #D2552B;      /* Terrakotta, vom Inhaber gewählt 2026-12-13 */
+  --accent-soft: #F6DCCF;
+  --on-accent: #FFFFFF;
+  --serif: "Iowan Old Style", "Palatino Linotype", Palatino, Georgia, serif;
+  --shadow: 0 1px 2px #1b1a170d, 0 12px 32px -12px #1b1a1729;
+}
+
+body { background: var(--bg); color: var(--ink); }
+.top { background: #F6F3EEe0; }
+.top nav a[aria-current="page"], .top nav a:hover { background: var(--surface-2); }
+.dot::before { box-shadow: none; }
+h1, h2, .fall-head h1 { font-family: var(--serif); font-weight: 600; letter-spacing: -.015em; }
+h2 { letter-spacing: -.02em; line-height: 1.05; }
+h3 { font-weight: 600; }
+.btn { border-color: var(--line-2); }
+.btn.p { background: var(--accent); border-color: var(--accent); color: var(--on-accent); }
+.btn.p:hover { background: var(--ink); border-color: var(--ink); }
+.cookie { box-shadow: var(--shadow); }
+.cookie button { background: var(--surface-2); }
+:focus-visible { outline-color: var(--accent); }
+
+/* Reste des dunklen Designs auf Unterseiten neutralisieren */
+body { background: var(--bg); }
+.tags span, .tags li { background: var(--surface-2); color: var(--muted); }
+.spot::after { display: none; }
+.glow-border { border-color: var(--line) !important; background: var(--surface); animation: none; }
+.now.glow-border, .contact.glow-border { box-shadow: var(--shadow); }
+.flow, .ai-card { background: var(--surface); }
+.ai-card { border-color: var(--line); }
+.contact { background: var(--surface); }
+.card h3, .row h3 { font-family: var(--serif); letter-spacing: -.01em; }
+.skills li { background: var(--surface-2); }
+.skill-wide { border-color: var(--accent-soft); }
+.skill-wide li { background: var(--accent-soft); color: var(--ink); }
+.kpi-card { background: var(--surface); }
+.kpi-card.acc { background: var(--accent); color: var(--on-accent); }
+.spot:hover { border-color: var(--line-2); }
+.row:hover { background: var(--surface); }
+[data-sync="sending"] li:nth-child(2) { background: var(--surface-2); }
+[data-sync="done"] li:nth-child(3) { background: var(--accent-soft); }
