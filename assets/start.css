@@ -30,25 +30,36 @@
 /* Schrift in cqw: der Bildschirminhalt wächst mit dem Telefon */
 .n-phone { container-type: inline-size; position: relative; display: flex; flex-direction: column; aspect-ratio: 9 / 17.5; border-radius: 2.6rem; overflow: hidden; text-align: left; line-height: 1.3; background: linear-gradient(#0c1226, #080b16); color: #fff; box-shadow: 0 0 0 2px #50596b, 0 0 0 9px #0a0c10, 0 0 0 10px #39404e, 0 40px 90px -10px #000; transform: perspective(1600px) rotateY(var(--ry, 0deg)); }
 .n-phone::before { content: ""; position: absolute; z-index: 2; top: .7rem; left: 50%; width: 32%; height: 1.35rem; margin-left: -16%; border-radius: 99px; background: #000; }
-.n-phone img { width: 100%; flex: 1; min-height: 0; object-fit: cover; }
 .n-phone .s-btn { margin: 5cqw 6cqw 7cqw; padding: 4.4cqw; border-radius: 99px; text-align: center; font-size: 5.6cqw; font-weight: 600; background: linear-gradient(100deg, #2450d8, #2f6bff); color: #fff; }
-.s-q { margin: 17cqw 6cqw 0; padding: 3.6cqw 5cqw; border: 1px solid #ffffff2e; border-radius: 99px; font-size: 5cqw; background: #ffffff12; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-.s-res { display: grid; gap: 1.8cqw; padding: 5.5cqw 6cqw; font-size: 5.2cqw; color: #b9c0d0; }
-.s-res small { font-size: 4.8cqw; } .s-res strong { font-size: 7.2cqw; font-weight: 600; line-height: 1.18; color: #8fbcff; }
-.s-reel { background: #000; color: #fff; }
-.s-reel img { position: absolute; inset: 0; height: 100%; }
-.s-reel::after { content: ""; position: absolute; inset: 0; background: linear-gradient(#0009, transparent 26%, transparent 42%, #000d 78%); }
-.s-acc { position: absolute; z-index: 2; top: 3.4rem; left: 1rem; display: flex; align-items: center; gap: .5rem; font-size: 5.6cqw; font-weight: 600; }
-.s-acc i { display: grid; place-items: center; width: 10cqw; height: 10cqw; border-radius: 50%; background: #3b5bff; font-style: normal; font-size: 5cqw; }
-.s-hook { position: absolute; z-index: 2; inset: auto 0 0; display: grid; }
-.s-hook p { margin: 0 6cqw; font-size: 10.4cqw; font-weight: 700; letter-spacing: -.02em; line-height: 1.1; color: #fff; }
-.s-hook em { font-style: normal; color: #8fd0ff; }
-.n-phone .s-hook .s-btn { background: #fff; color: #111; }
-.s-brand { margin: 16cqw 0 4cqw; text-align: center; font-size: 6.6cqw; font-weight: 700; }
-.s-prod { display: grid; grid-template-columns: 1fr auto; gap: 1cqw 3cqw; padding: 5cqw 6cqw 0; font-size: 5.2cqw; color: #b9c0d0; }
-.s-prod strong, .s-prod b { font-size: 6.4cqw; font-weight: 700; color: #fff; white-space: nowrap; } .s-prod span { grid-column: 1 / -1; }
-.n-bars { position: absolute; z-index: 2; top: 2.6rem; left: 1rem; right: 1rem; height: 3px; border-radius: 3px; background: linear-gradient(#fff, #fff) 0 / 0 100% no-repeat #ffffff4d; animation: story 5s linear infinite; }
-@keyframes story { to { background-size: 100% 100%; } }
+.s-q { margin: 18cqw 6cqw 4cqw; padding: 3.8cqw 5cqw; border: 1px solid #ffffff2e; border-radius: 99px; font-size: 5.4cqw; background: #ffffff12; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.s-hit { position: relative; display: grid; gap: 1.6cqw; margin: 0 4.5cqw; padding: 5cqw 5cqw 5cqw 16cqw; border: 1px solid #5c8bff; border-radius: 6cqw; background: linear-gradient(120deg, #2450d866, #2450d81f); box-shadow: 0 0 14cqw -3cqw #3b6cff; font-size: 5cqw; color: #c9d3ea; }
+.s-hit strong { font-size: 6.3cqw; line-height: 1.2; letter-spacing: -.015em; color: #fff; }
+.s-hit i { position: absolute; left: 4.5cqw; top: 5cqw; display: grid; place-items: center; width: 8.4cqw; height: 8.4cqw; border-radius: 50%; font: 700 5cqw/1 inherit; font-style: normal; font-weight: 700; background: #fff; color: #1c3fb5; }
+.s-rest { display: grid; grid-template-columns: 8.4cqw 1fr; gap: 2.6cqw 3.4cqw; margin: 6.5cqw 9cqw; font-size: 5cqw; color: #8d96ab; }
+.s-rest i { grid-row: span 2; font-style: normal; text-align: center; } .s-rest u { height: 2.6cqw; border-radius: 9px; background: #ffffff24; } .s-rest u + u { width: 62%; margin-bottom: 2cqw; background: #ffffff14; }
+.s-box { margin: 0 4.5cqw 4cqw; padding: 4.4cqw 5cqw; border: 1px solid #ffffff1c; border-radius: 6cqw; background: #ffffff0d; font-size: 5cqw; }
+.s-box b { font-weight: 600; } .s-box svg { display: block; width: 100%; margin-top: 2.4cqw; overflow: visible; }
+.s-rest + .s-box { margin-top: auto; margin-bottom: 4.5cqw; }
+.s-line { stroke-dasharray: 1; animation: s-draw 2s .5s var(--ease) both; }
+@keyframes s-draw { from { stroke-dashoffset: 1; } }
+.s-ai { background: radial-gradient(90cqw 80cqw at 50% 48%, #2a5bff73, transparent 72%), linear-gradient(#0c1226, #080b16); }
+.s-ask { margin: 19cqw 5cqw 0 17cqw; padding: 4cqw 5cqw; border-radius: 6cqw 6cqw 1.6cqw 6cqw; font-size: 5.6cqw; background: #2450d8; color: #fff; }
+.s-orb { width: 15cqw; height: 15cqw; margin: 8cqw 6cqw 4cqw; border-radius: 50%; background: radial-gradient(circle at 32% 28%, #fff, #8fd9ff 22%, #3b6cff 58%, #7a3bff); box-shadow: 0 0 12cqw #4b82ff; animation: s-pulse 2.4s ease-in-out infinite alternate; }
+@keyframes s-pulse { to { transform: scale(1.12); } }
+.s-ans { margin: 0 6cqw; font-size: 7.6cqw; font-weight: 600; letter-spacing: -.02em; line-height: 1.25; color: #fff; }
+.s-ans em { font-style: normal; color: #8fd0ff; }
+.s-src { display: flex; flex-wrap: wrap; gap: 2cqw; margin: 6cqw 6cqw 0; font-size: 4.6cqw; color: #d3dcf0; } .s-src b { flex: 0 0 100%; font-weight: 600; color: #a9b4ca; }
+.s-src span { padding: 1.6cqw 3.4cqw; border: 1px solid #ffffff30; border-radius: 99px; background: #ffffff12; }
+.s-in { display: flex; justify-content: space-between; align-items: center; margin: auto 5cqw 6cqw; padding: 2.4cqw 2.4cqw 2.4cqw 5.5cqw; border: 1px solid #ffffff2e; border-radius: 99px; font-size: 5cqw; color: #a9b4ca; background: #0a0f20; }
+.s-in i { display: grid; place-items: center; width: 10cqw; height: 10cqw; border-radius: 50%; font-style: normal; background: #fff; color: #111; }
+.s-top { margin: 17cqw 6cqw 4cqw; font-size: 7.6cqw; font-weight: 700; letter-spacing: -.02em; color: #fff; }
+.s-ab { display: grid; grid-template-columns: 1fr 1fr; gap: 3.4cqw; margin: 0 4.5cqw 4cqw; font-size: 4.8cqw; color: #c9d3ea; }
+.s-ab div { padding: 2.4cqw 2.4cqw 3.4cqw; border: 1px solid #ffffff1c; border-radius: 6cqw; background: #ffffff0d; } .s-ab .win { border-color: #5c8bff; box-shadow: 0 0 12cqw -3cqw #3b6cff; }
+.s-ab i { display: grid; place-items: center; height: 29cqw; margin-bottom: 2.4cqw; border-radius: 4.4cqw; background: linear-gradient(145deg, #26314f, #141b30); } .s-ab .win i { background: linear-gradient(145deg, #5cc8ff, #2f5bff 55%, #6a35ff); }
+.s-ab svg { width: 17cqw; fill: none; stroke: #fff; stroke-width: 3.4; stroke-linecap: round; stroke-linejoin: round; } .s-ab b { margin: 0 1.6cqw; color: #fff; }
+.s-bar { display: flex; align-items: center; gap: 3cqw; margin: 2cqw 0 0; color: #c9d3ea; } .s-bar i { width: var(--w); height: 3.4cqw; border-radius: 99px; background: #ffffff38; transform-origin: 0 50%; animation: s-grow 1.2s .5s var(--ease) both; } .s-bar.win i { background: linear-gradient(90deg, #3b6cff, #8fdcff); }
+@keyframes s-grow { from { transform: scaleX(0); } }
+.n-phone .s-ab ~ .s-btn { margin: auto 4.5cqw 6cqw; }
 .n-note { position: relative; padding: 1.6rem 0 0; font-size: .8rem; color: var(--muted); }
 
 .n-say { padding-block: clamp(6rem, 16vw, 12rem); }
@@ -142,7 +153,6 @@ a.tile:hover { transform: scale(1.012); box-shadow: inset 0 0 0 1px #ffffff3d, 0
 }
 @media (prefers-reduced-motion: reduce) {
   .n-glow, .n-hero *, .t-strip > div { animation: none !important; }
-  .n-bars { background-size: 60% 100%; }
 }
 main.wrap .h-contact { width: 100%; }
 /* Über mich: das ganze Foto ist die Kachel, Schrift im Himmel */

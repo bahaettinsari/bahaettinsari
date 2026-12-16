@@ -34,6 +34,3 @@ Fotos von Unsplash, Unsplash-Lizenz (https://unsplash.com/license). Verkleinert 
 - `assets/img/restaurant-3.webp` — Foto: Ronan — https://unsplash.com/photos/PCE0T5i4pDI
 - `assets/img/showroom-1.webp` — Foto: Frames For Your Heart — https://unsplash.com/photos/JDBVXignFdA
 - `assets/img/showroom-5.webp` — Foto: Zeeva Syahputri — https://unsplash.com/photos/sDUsXuALhEw
-- `assets/img/h-pasta.webp` — Foto: Olayinka Babalola — https://unsplash.com/photos/r01ZopTiEV8
-- `assets/img/h-mikro.webp` — Ausschnitt aus kongress-3
-- `assets/img/h-tasse.webp` — Ausschnitt aus cafe-7
