@@ -5,15 +5,21 @@
 .n-hero { position: relative; display: grid; grid-template-columns: minmax(0, 1fr); justify-items: center; text-align: center; padding: 6.6rem 1.25rem 0; margin-top: -4.3rem; overflow: hidden; }
 .n-glow { position: absolute; inset: 0; z-index: -1; -webkit-mask-image: linear-gradient(#000 70%, transparent); mask-image: linear-gradient(#000 70%, transparent); background: radial-gradient(48rem 26rem at 50% 62%, #2a5bff8f, transparent 70%), radial-gradient(30rem 20rem at 28% 72%, #00b7ff47, transparent 70%), radial-gradient(30rem 20rem at 74% 74%, #4a3bff4d, transparent 70%); animation: breathe 9s ease-in-out infinite alternate; }
 @keyframes breathe { to { transform: scale(1.12) translateY(-2%); } }
-.n-pill { display: inline-flex; align-items: center; gap: .7rem; padding: .35rem 1.1rem .35rem .4rem; margin-bottom: 1rem; border-radius: 99px; background: #ffffff14; border: 1px solid #ffffff24; font-size: .95rem; color: #d5d8df; text-align: left; }
-.n-pill b { color: #fff; font-weight: 600; }
-.n-pill img { width: 2.6rem; height: 2.6rem; border-radius: 50%; object-fit: cover; }
+/* Status mit Foto: umlaufender Lichtrand, grüner Punkt = verfügbar */
+@property --turn { syntax: "<angle>"; inherits: false; initial-value: 0deg; }
+.n-pill { display: inline-flex; align-items: center; gap: 1rem; padding: .55rem 1.7rem .55rem .55rem; margin-bottom: 1.3rem; border: 2px solid transparent; border-radius: 99px; text-align: left; color: #b4b9c4; font-size: .98rem; line-height: 1.35; background: linear-gradient(#0b0f1a, #0b0f1a) padding-box, conic-gradient(from var(--turn), #ffffff24 55%, #3b6cff 72%, #5cc8ff 84%, #fff 92%, #ffffff24) border-box; box-shadow: 0 12px 50px -8px #2a5bff80; }
+.n-pill b { display: block; color: #fff; font-size: 1.18rem; font-weight: 650; letter-spacing: -.02em; }
+.n-pill i { position: relative; flex: none; }
+.n-pill i::after { content: ""; position: absolute; right: .1rem; bottom: .1rem; width: .85rem; height: .85rem; border-radius: 50%; background: #35d07f; border: 3px solid #0b0f1a; box-sizing: content-box; }
+.n-pill img { display: block; width: 3.9rem; height: 3.9rem; border-radius: 50%; object-fit: cover; }
+@keyframes turn { to { --turn: 360deg; } }
 .n-hero h1 { margin: .4rem 0 .2rem; font-size: clamp(3.2rem, 11vw, 9.6rem); font-weight: 700; letter-spacing: -.032em; line-height: .98; padding: 0 .05em .08em; background: linear-gradient(180deg, #fff 35%, #8fb2ff); -webkit-background-clip: text; background-clip: text; color: transparent; }
 .n-hero .slogan { color: var(--ink); font-size: clamp(1.5rem, 3.4vw, 2.7rem); font-weight: 600; letter-spacing: -.025em; line-height: 1.2; margin: 0; }
 .n-hero .slogan em { font-style: normal; color: #7fc4ff; }
 .n-hero .cta { justify-content: center; margin: 1.8rem 0 0; }
 .n-hero .n-pill, .n-hero .n-kicker, .n-hero h1, .n-hero .slogan, .n-hero .cta { animation: rise .8s var(--ease) both; }
 .n-hero .slogan { animation-delay: .1s; } .n-hero .cta { animation-delay: .18s; }
+.n-hero .n-pill { animation: rise .8s var(--ease) both, turn 6s linear infinite; }
 @keyframes rise { from { opacity: 0; transform: translateY(24px); } }
 
 .n-stage { position: relative; display: grid; grid-template-columns: repeat(3, minmax(0, 18rem)); justify-content: center; gap: clamp(1.6rem, 4vw, 3.4rem); width: 100%; margin-top: 3.4rem; perspective: 1600px; }
@@ -80,8 +86,6 @@ a.tile:hover { transform: scale(1.012); box-shadow: inset 0 0 0 1px #ffffff3d, 0
 .t-prompt { display: flex; align-items: center; justify-content: space-between; gap: 1rem; padding: .8rem .8rem .8rem 1.4rem; border-radius: 1.6rem; font-size: clamp(1.05rem, 1.8vw, 1.3rem); font-weight: 500; background: linear-gradient(#0c0f16, #0c0f16) padding-box, linear-gradient(100deg, #3b6cff, #5cc8ff, #e9f7ff, #3b6cff) border-box; border: 2px solid transparent; box-shadow: 0 0 60px #3b6cff73; }
 .t-prompt i { flex: none; display: grid; place-items: center; width: 2.7rem; height: 2.7rem; border-radius: 50%; font-style: normal; background: #fff; color: #000; }
 .tile .t-tools { color: #d5d8df; font-weight: 500; }
-.t-me { --pad: clamp(1.4rem, 3vw, 2.2rem); padding-bottom: 0; }
-.t-me img { width: calc(100% + 2 * var(--pad)); max-width: none; height: auto; margin-inline: calc(var(--pad) * -1); aspect-ratio: 6 / 5; object-fit: cover; object-position: 50% 12%; -webkit-mask-image: linear-gradient(transparent, #000 18%); mask-image: linear-gradient(transparent, #000 18%); }
 .t-strip { margin-inline: calc(clamp(1.4rem, 3vw, 2.2rem) * -1); overflow: hidden; }
 .t-strip > div { display: flex; gap: .9rem; width: max-content; animation: strip 45s linear infinite; }
 .t-strip img { width: 13rem; height: 16rem; object-fit: cover; border-radius: 1.3rem; }
@@ -132,7 +136,7 @@ a.tile:hover { transform: scale(1.012); box-shadow: inset 0 0 0 1px #ffffff3d, 0
 }
 @media (max-width: 560px) {
   .n-hero { padding-top: 7rem; }
-  .n-pill { font-size: .82rem; }
+  .n-pill { font-size: .88rem; padding-right: 1.3rem; } .n-pill b { font-size: 1.08rem; } .n-pill img { width: 3.4rem; height: 3.4rem; }
   .n-result dl div { padding: 0 .4rem; } .n-result dt { font-size: .85rem; }
   .t-rings b { font-size: 1.05rem; } .t-rings span { font-size: .68rem; }
 }
@@ -141,3 +145,14 @@ a.tile:hover { transform: scale(1.012); box-shadow: inset 0 0 0 1px #ffffff3d, 0
   .n-bars { background-size: 60% 100%; }
 }
 main.wrap .h-contact { width: 100%; }
+/* Über mich: das ganze Foto ist die Kachel, Schrift im Himmel */
+.t-me { aspect-ratio: 3 / 4; min-height: 0; padding: 0; color: #fff; justify-content: start; }
+.t-me img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; transition: transform .9s var(--ease); }
+.t-me:hover img { transform: scale(1.03); }
+.t-me > div { position: relative; z-index: 1; padding: 9% 7% 0; text-align: center; text-shadow: 0 2px 22px #14224db3, 0 1px 4px #14224d8c; }
+.t-me h3 { margin: 0 0 .5rem; font-size: clamp(2.8rem, 5.4vw, 4.2rem); letter-spacing: -.045em; line-height: 1; }
+.t-me p { margin-inline: auto; color: #fff; font-weight: 600; }
+.t-me .t-go { z-index: 1; }
+@media (min-width: 600px) and (max-width: 900px) { .t-me, .t-pf { grid-column: span 6; } }
+.t-pf h3 { font-size: clamp(2.2rem, 5.4vw, 4.2rem); letter-spacing: -.045em; line-height: 1; }
+@media (min-width: 901px) { .t-pf .t-strip img { width: 17rem; height: 21rem; } }
