@@ -28,17 +28,14 @@
 .n-stage figcaption { position: relative; z-index: 1; margin-top: 1.9rem; color: var(--muted); font-size: 1rem; line-height: 1.45; }
 .n-stage figcaption b { display: block; color: var(--ink); font-size: 1.2rem; letter-spacing: -.015em; }
 /* Schrift in cqw: der Bildschirminhalt wächst mit dem Telefon */
-.n-phone { container-type: inline-size; position: relative; display: flex; flex-direction: column; aspect-ratio: 9 / 17.5; border-radius: 2.6rem; overflow: hidden; text-align: left; line-height: 1.3; background: linear-gradient(#0c1226, #080b16); color: #fff; box-shadow: 0 0 0 2px #50596b, 0 0 0 9px #0a0c10, 0 0 0 10px #39404e, 0 40px 90px -10px #000; transform: perspective(1600px) rotateY(var(--ry, 0deg)); }
+.n-phone { container-type: inline-size; position: relative; display: flex; flex-direction: column; aspect-ratio: 9 / 16.3; border-radius: 2.6rem; overflow: hidden; text-align: left; line-height: 1.3; background: linear-gradient(#0c1226, #080b16); color: #fff; box-shadow: 0 0 0 2px #50596b, 0 0 0 9px #0a0c10, 0 0 0 10px #39404e, 0 40px 90px -10px #000; transform: perspective(1600px) rotateY(var(--ry, 0deg)); }
 .n-phone::before { content: ""; position: absolute; z-index: 2; top: .7rem; left: 50%; width: 32%; height: 1.35rem; margin-left: -16%; border-radius: 99px; background: #000; }
 /* Nachgestellte Oberflächen */
 .n-phone::after { content: ""; position: absolute; left: 50%; bottom: 2cqw; width: 36cqw; height: 1.3cqw; margin-left: -18cqw; border-radius: 9px; background: #e8eaed; }
 .n-phone p, .n-phone ul, .n-phone dl, .n-phone dd { margin: 0; padding: 0; list-style: none; }
 .ui-serp, .ui-mgr { font-family: Roboto, Arial, sans-serif; line-height: 1.38; letter-spacing: 0; color: #c4c7cc; background: #1b1c20; }
 .ui-serp > *, .ui-mgr > * { flex: none; font-size: 4.7cqw; }
-.n-phone .ui-stat { display: flex; justify-content: space-between; align-items: center; padding: 4.6cqw 7cqw 0 9cqw; font-size: 4.6cqw; color: #fff; } .ui-stat svg { width: 17cqw; fill: currentColor; }
-.n-phone .ui-logo { margin: 4.6cqw 0 3cqw; text-align: center; font: 500 8.2cqw/1 "Inter Tight", Arial, sans-serif; letter-spacing: -.03em; }
-.ui-logo span:nth-child(3n + 1) { color: #6ea3ff; } .ui-logo span:nth-child(2), .ui-logo span:nth-child(6) { color: #f2695c; } .ui-logo span:nth-child(3) { color: #fbc02d; } .ui-logo span:nth-child(5) { color: #4fbf6b; }
-.n-phone .ui-q { display: flex; align-items: center; gap: 2.6cqw; margin: 0 4cqw; padding: 3cqw 4cqw; border-radius: 99px; font-size: 5.1cqw; white-space: nowrap; background: #34363c; color: #fff; }
+.n-phone .ui-q { display: flex; align-items: center; gap: 2.6cqw; margin: 17cqw 4cqw 0; padding: 3.4cqw 4cqw; border-radius: 99px; font-size: 5.1cqw; white-space: nowrap; background: #34363c; color: #fff; }
 .ui-q svg { flex: none; width: 5.4cqw; fill: none; stroke: #c4c7cc; stroke-width: 2; stroke-linecap: round; } .ui-q .mic { margin-left: auto; stroke: #7cacf8; }
 .n-phone .ui-tabs { display: flex; gap: 4.6cqw; margin: 2.6cqw 0 0; padding: 0 5cqw; border-bottom: 1px solid #3c4043; white-space: nowrap; overflow: hidden; } .ui-tabs span { padding: 1.4cqw 0 2cqw; } .ui-tabs .on { color: #fff; font-weight: 700; box-shadow: inset 0 -2px #fff; }
 .ui-res, .ui-ai, .ui-loc { display: grid; gap: 1.5cqw; padding: 3.6cqw 5cqw; }
@@ -51,7 +48,7 @@
 .ui-ai mark { background: #24468f; color: #fff; box-decoration-break: clone; -webkit-box-decoration-break: clone; }
 .ui-ai li { position: relative; padding-left: 4cqw; } .ui-ai li::before { content: "•"; position: absolute; left: 0; } .ui-ai li b { color: #fff; }
 .ui-src { display: grid; grid-template-columns: 1fr 1fr; gap: 2cqw; margin-top: 1cqw; } .ui-src span { display: flex; align-items: center; gap: 2cqw; padding: 2cqw; border-radius: 3cqw; font-size: 4.2cqw; line-height: 1.2; background: #2d2f35; } .ui-src i { width: 6cqw; height: 6cqw; font-size: 3.6cqw; }
-.ui-mgr { background: #12161f; } .n-phone .ui-h { margin: 6cqw 5cqw 4cqw; font-size: 7.4cqw; font-weight: 700; line-height: 1.2; color: #fff; } .ui-h small { display: block; font-size: 4.5cqw; font-weight: 400; color: #aeb6c6; }
+.ui-mgr { background: #12161f; } .n-phone .ui-h { margin: 17cqw 5cqw 4cqw; font-size: 7.4cqw; font-weight: 700; line-height: 1.2; color: #fff; } .ui-h small { display: block; font-size: 4.5cqw; font-weight: 400; color: #aeb6c6; }
 .n-phone .ui-sum { display: grid; grid-template-columns: repeat(3, auto); justify-content: space-between; margin: 0 4cqw; padding: 3.4cqw 4cqw; border-radius: 4cqw; background: #1f2531; } .ui-sum dt { font-size: 4.2cqw; color: #aeb6c6; } .ui-sum dd { font-size: 6.4cqw; font-weight: 700; color: #fff; }
 .ui-chart { margin: 3cqw 4cqw; padding: 3.4cqw 4cqw; border-radius: 4cqw; background: #1f2531; } .ui-chart b { color: #fff; } .ui-chart svg { display: block; width: 100%; margin-top: 2.4cqw; overflow: visible; }
 .ui-rows li { display: grid; grid-template-columns: 8cqw 1fr auto; gap: 2.6cqw; align-items: center; margin: 0 4cqw; padding: 3.2cqw 1cqw; border-top: 1px solid #ffffff1a; font-size: 4.2cqw; color: #aeb6c6; } .ui-rows li:first-child { border: 0; } .ui-rows b { display: block; font-size: 4.7cqw; color: #fff; } .ui-rows em { font-style: normal; font-size: 5cqw; font-weight: 700; color: #fff; }
@@ -155,10 +152,10 @@ a.tile:hover { transform: scale(1.012); box-shadow: inset 0 0 0 1px #ffffff3d, 0
 main.wrap .h-contact { width: 100%; }
 /* Über mich: das ganze Foto ist die Kachel, Schrift im Himmel */
 .t-me { aspect-ratio: 3 / 4; min-height: 0; padding: 0; color: #fff; justify-content: start; }
-.t-me img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; transition: transform .9s var(--ease); }
-/* Person mittig unter der Schrift */
-.t-me img, .u-foto img { scale: 1.1; transform-origin: 100% 100%; }
-.t-me:hover img { transform: scale(1.03); }
+.t-me img { position: absolute; top: -10%; left: -7.4%; width: 110%; height: 110%; max-width: none; object-fit: cover; transform-origin: 52% 54.5%; transition: transform .9s var(--ease); }
+/* Person mittig unter der Schrift; Zoom aus der Kachelmitte wie bei den Branchen-Kacheln */
+.u-foto img { scale: 1.1; transform-origin: 73.6% 100%; }
+.t-me:hover img { transform: scale(1.06); }
 .t-me > div { position: relative; z-index: 1; padding: 9% 7% 0; text-align: center; text-shadow: 0 2px 22px #14224db3, 0 1px 4px #14224d8c; }
 .t-me h3 { margin: 0 0 .5rem; font-size: clamp(2.8rem, 5.4vw, 4.2rem); letter-spacing: -.045em; line-height: 1; }
 .t-me p { margin-inline: auto; color: #fff; font-weight: 600; }

@@ -13,9 +13,14 @@
 .u-sky span { display: block; margin-bottom: 1.6cqw; font-size: 7cqw; font-weight: 600; letter-spacing: -.02em; animation: u-rise .8s .6s var(--ease) both; }
 .u-sky b { display: block; font-size: 14.4cqw; font-weight: 700; letter-spacing: -.045em; animation: u-rise .9s .75s var(--ease) both; }
 .u-sky em { display: block; margin-top: 2.6cqw; font-style: normal; font-size: 5.1cqw; font-weight: 650; letter-spacing: -.02em; animation: u-rise .8s .95s var(--ease) both; }
-.u-band { position: absolute; inset: auto 0 0; display: flex; overflow: hidden; padding: 3.4cqw 0; font-size: max(.9rem, 4.9cqw); font-weight: 600; letter-spacing: -.015em; line-height: 1.2; white-space: nowrap; background: #080c1ab8; border-top: 1px solid #ffffff2e; backdrop-filter: blur(14px) saturate(160%); -webkit-backdrop-filter: blur(14px) saturate(160%); animation: u-note .7s 1.3s var(--ease) both; }
-.u-band .run { flex: none; display: flex; animation: u-run 20s linear infinite; }
-.u-band .run span::after { content: "·"; margin: 0 .55em; color: #7fc4ff; }
+.u-band { position: absolute; inset: auto 0 0; display: flex; overflow: hidden; padding: 4.4cqw 0 4.6cqw; font-size: max(.78rem, 4cqw); font-weight: 600; letter-spacing: .13em; line-height: 1.2; text-transform: uppercase; white-space: nowrap; background: linear-gradient(#060a1899, #060a18f2); backdrop-filter: blur(16px) saturate(170%); -webkit-backdrop-filter: blur(16px) saturate(170%); animation: u-note .7s 1.3s var(--ease) both; }
+/* Lichtstrahl auf der Oberkante, Ränder laufen ins Dunkle aus */
+.u-band::before { content: ""; position: absolute; z-index: 1; top: 0; left: 0; width: 45%; height: 2px; background: linear-gradient(90deg, transparent, #3b6cff, #9be4ff, #fff); box-shadow: 0 0 14px 1px #5cc8ff; animation: u-beam 4.5s linear infinite; }
+.u-band::after { content: ""; position: absolute; inset: 0; border-top: 1px solid #5cc8ff4d; background: linear-gradient(90deg, #060a18, transparent 16%, transparent 84%, #060a18); }
+.u-band .run { flex: none; display: flex; animation: u-run 24s linear infinite; }
+.u-band .run span { display: flex; align-items: center; color: #e6f3ff; text-shadow: 0 0 14px #4b9bffcc; }
+.u-band .run span::after { content: ""; width: .42em; height: .42em; margin: 0 1.35em; rotate: 45deg; background: #7fd4ff; box-shadow: 0 0 10px 2px #3b8cff; }
+@keyframes u-beam { from { transform: translateX(-100%); } to { transform: translateX(230%); } }
 .u-foto:hover .run { animation-play-state: paused; }
 @keyframes u-rise { from { translate: 0 .5em; opacity: 0; filter: blur(12px); } }
 @keyframes u-shine { to { background-position: 100% 0; } }
@@ -24,7 +29,7 @@
 @keyframes u-note { from { translate: 0 2rem; opacity: 0; scale: .94; } }
 @keyframes u-float { to { translate: 0 -12px; } }
 @media (max-width: 760px) { .u-hero { grid-template-columns: minmax(0, 1fr); } .u-hero h1 { font-size: clamp(2.6rem, 13.2vw, 6rem); } .u-foto { max-width: 23rem; justify-self: center; } .u-hero .n-glow { background: radial-gradient(26rem 30rem at 50% 70%, #2a5bff8f, transparent 70%); } }
-@media (prefers-reduced-motion: reduce) { .u-hero *, .u-hero h1 .g { animation: none; } }
+@media (prefers-reduced-motion: reduce) { .u-hero *, .u-hero h1 .g, .u-band::before { animation: none; } }
 .u-story { display: grid; grid-template-columns: minmax(0, 17rem) minmax(0, 1fr); gap: 1.5rem 4rem; align-items: start; }
 .u-story h2 { font-size: clamp(1.7rem, 3vw, 2.2rem); }
 .u-story .u-cv { grid-column: 2; }
