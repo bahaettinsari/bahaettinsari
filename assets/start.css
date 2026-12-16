@@ -5,13 +5,12 @@
 .n-hero { position: relative; display: grid; grid-template-columns: minmax(0, 1fr); justify-items: center; text-align: center; padding: 6.6rem 1.25rem 0; margin-top: -4.3rem; overflow: hidden; }
 .n-glow { position: absolute; inset: 0; z-index: -1; -webkit-mask-image: linear-gradient(#000 70%, transparent); mask-image: linear-gradient(#000 70%, transparent); background: radial-gradient(48rem 26rem at 50% 62%, #2a5bff8f, transparent 70%), radial-gradient(30rem 20rem at 28% 72%, #00b7ff47, transparent 70%), radial-gradient(30rem 20rem at 74% 74%, #4a3bff4d, transparent 70%); animation: breathe 9s ease-in-out infinite alternate; }
 @keyframes breathe { to { transform: scale(1.12) translateY(-2%); } }
-/* Status mit Foto: umlaufender Lichtrand, grüner Punkt = verfügbar */
+/* Status mit Foto: umlaufender Lichtrand */
 @property --turn { syntax: "<angle>"; inherits: false; initial-value: 0deg; }
 .n-pill { display: inline-flex; align-items: center; gap: 1rem; padding: .55rem 1.7rem .55rem .55rem; margin-bottom: 1.3rem; border: 2px solid transparent; border-radius: 99px; text-align: left; color: #b4b9c4; font-size: .98rem; line-height: 1.35; background: linear-gradient(#0b0f1a, #0b0f1a) padding-box, conic-gradient(from var(--turn), #ffffff24 55%, #3b6cff 72%, #5cc8ff 84%, #fff 92%, #ffffff24) border-box; box-shadow: 0 12px 50px -8px #2a5bff80; }
 .n-pill b { display: block; color: #fff; font-size: 1.18rem; font-weight: 650; letter-spacing: -.02em; }
-.n-pill i { position: relative; flex: none; }
-.n-pill i::after { content: ""; position: absolute; right: .1rem; bottom: .1rem; width: .85rem; height: .85rem; border-radius: 50%; background: #35d07f; border: 3px solid #0b0f1a; box-sizing: content-box; }
-.n-pill img { display: block; width: 3.9rem; height: 3.9rem; border-radius: 50%; object-fit: cover; }
+.n-pill i { flex: none; }
+.n-pill img { display: block; width: 4.25rem; height: 4.25rem; border-radius: 50%; object-fit: cover; }
 @keyframes turn { to { --turn: 360deg; } }
 .n-hero h1 { margin: .4rem 0 .2rem; font-size: clamp(3.2rem, 11vw, 9.6rem); font-weight: 700; letter-spacing: -.032em; line-height: .98; padding: 0 .05em .08em; background: linear-gradient(180deg, #fff 35%, #8fb2ff); -webkit-background-clip: text; background-clip: text; color: transparent; }
 .n-hero .slogan { color: var(--ink); font-size: clamp(1.5rem, 3.4vw, 2.7rem); font-weight: 600; letter-spacing: -.025em; line-height: 1.2; margin: 0; }
@@ -142,7 +141,7 @@ a.tile:hover { transform: scale(1.012); box-shadow: inset 0 0 0 1px #ffffff3d, 0
 }
 @media (max-width: 560px) {
   .n-hero { padding-top: 7rem; }
-  .n-pill { font-size: .88rem; padding-right: 1.3rem; } .n-pill b { font-size: 1.08rem; } .n-pill img { width: 3.4rem; height: 3.4rem; }
+  .n-pill { font-size: .88rem; padding-right: 1.3rem; } .n-pill b { font-size: 1.08rem; } .n-pill img { width: 3.85rem; height: 3.85rem; }
   .n-result dl div { padding: 0 .4rem; } .n-result dt { font-size: .85rem; }
   .t-rings b { font-size: 1.05rem; } .t-rings span { font-size: .68rem; }
 }
