@@ -1,26 +1,27 @@
-/* Helles, warmes Theme (Konzept „Agentur-Schaufenster“). Wird NACH site.css geladen und überschreibt dessen dunkle Werte. */
+/* Helles Theme: Weiß, Nachtblau, Kobalt. Wird NACH site.css geladen und überschreibt dessen dunkle Werte. */
 :root {
   color-scheme: light;
-  --bg: #F6F3EE;
+  --bg: #FFFFFF;
   --surface: #FFFFFF;
-  --surface-2: #EFEAE2;
-  --ink: #1B1A17;
-  --muted: #5F5A52;
-  --line: #E4DDD2;
-  --line-2: #D3CABC;
-  --accent: #B8461F;      /* Terrakotta (Inhaber 2026-12-13), abgedunkelt für WCAG-AA-Kontrast */
-  --accent-soft: #F6DCCF;
+  --surface-2: #F2F4F7;
+  --ink: #10151F;
+  --muted: #535B69;
+  --line: #E1E5EB;
+  --line-2: #C9D0DA;
+  --accent: #1F45E0;      /* Kobalt (Inhaber 2026-12-16), Kontrast auf Weiß über WCAG AA */
+  --accent-soft: #DFE6FF;
   --on-accent: #FFFFFF;
-  --serif: "Iowan Old Style", "Palatino Linotype", Palatino, Georgia, serif;
-  --shadow: 0 1px 2px #1b1a170d, 0 12px 32px -12px #1b1a1729;
+  --head: "Inter Tight", system-ui, sans-serif;
+  --shadow: 0 1px 2px #10151F0d, 0 12px 32px -12px #10151F29;
 }
 
 body { background: var(--bg); color: var(--ink); }
-.top { background: #F6F3EEe0; }
+.top { background: #FFFFFFe0; }
 .top nav a[aria-current="page"], .top nav a:hover { background: var(--surface-2); }
-.dot::before { box-shadow: none; }
-h1, h2, .fall-head h1 { font-family: var(--serif); font-weight: 600; letter-spacing: -.015em; }
-h2 { letter-spacing: -.02em; line-height: 1.05; }
+.dot::before { box-shadow: none; animation: none; }
+h1, h2, .fall-head h1 { font-family: var(--head); font-weight: 700; letter-spacing: -.028em; word-spacing: .05em; }
+.page-head h1 { letter-spacing: -.03em; }
+h2 { font-size: clamp(2rem, 4.4vw, 3.3rem); letter-spacing: -.025em; line-height: 1.08; }
 h3 { font-weight: 600; }
 .btn { border-color: var(--line-2); }
 .btn.p { background: var(--accent); border-color: var(--accent); color: var(--on-accent); }
@@ -38,7 +39,7 @@ body { background: var(--bg); }
 .flow, .ai-card { background: var(--surface); }
 .ai-card { border-color: var(--line); }
 .contact { background: var(--surface); }
-.card h3, .row h3 { font-family: var(--serif); letter-spacing: -.01em; }
+.card h3, .row h3 { font-family: var(--head); letter-spacing: -.01em; }
 .skills li { background: var(--surface-2); }
 .skill-wide { border-color: var(--accent-soft); }
 .skill-wide li { background: var(--accent-soft); color: var(--ink); }
@@ -54,10 +55,9 @@ body { background: var(--bg); }
 .bullets a, .row h3 span a { text-decoration: underline; text-decoration-color: var(--accent); text-decoration-thickness: 1.5px; text-underline-offset: 3px; }
 .bullets a:hover, .row h3 span a:hover { color: var(--accent); }
 
-/* Überschriften: Wörter kommen nacheinander aus leichter Unschärfe. h1 sofort, h2 beim Scrollen (Klasse tw-wait aus site.js). */
-.tw .w { display: inline-block; animation: tw .75s calc(var(--i) * 90ms) var(--ease) both; }
-.tw-wait .w { animation-play-state: paused; }
-@keyframes tw { from { opacity: 0; filter: blur(8px); transform: translateY(.35em); } }
+/* Ruhige Bewegung: kurz, klein, einmal beim Scrollen */
+.reveal { transform: translateY(12px); transition-duration: .45s; }
+.js .rv, .js .rvh, .js .row.rv { transform: translateY(12px); transition-duration: .45s; }
+.js .rv.in, .js .rvh.in, .js .row.rv.in { transform: none; }
 .story mark.reveal { opacity: 1; transform: none; background-size: 0 .5em; transition: background-size .9s .3s var(--ease); }
 .story mark.reveal.in { background-size: 100% .5em; }
-@media (prefers-reduced-motion: reduce) { .tw .w { animation: none; } }

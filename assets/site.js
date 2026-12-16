@@ -25,29 +25,18 @@
   // Close mobile menu after choosing a section
   document.querySelectorAll('.mnav a').forEach(a => a.addEventListener('click', () => a.closest('details').open = false));
 
-  // Reveal blocks below the fold
+  // Reveal blocks below the fold (not on the CV: recruiters should read at once)
+  if (document.body.classList.contains('still')) return;
   if (matchMedia('(prefers-reduced-motion: reduce)').matches || !('IntersectionObserver' in window)) return;
   const io = new IntersectionObserver(entries => {
-    for (const e of entries) if (e.isIntersecting) { e.target.classList.add('in'); e.target.classList.remove('tw-wait'); io.unobserve(e.target); }
+    for (const e of entries) if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); }
   }, { threshold: .08 });
-  for (const el of document.querySelectorAll('.head .label, .head p, .card, .row, .lead, .stats, .facts li, .does li, .steps li, .result, .to-portfolio, .story p, .story mark, .path li, .tools li, .pf-real a, .btile')) {
-    if (el.getBoundingClientRect().top < innerHeight) continue;
+  for (const el of document.querySelectorAll('.head, main h2, .card, .row, .lead, .stats, .facts li, .does li, .steps li, .result, .to-portfolio, .story p, .story mark, .path li, .tools li, .pf-real a, .btile')) {
+    if (el.matches('.head h2') || el.getBoundingClientRect().top < innerHeight) continue;
     el.classList.add('reveal');
-    if (el.matches('li, .btile, .pf-real a')) el.style.transitionDelay = [...el.parentNode.children].indexOf(el) % 4 * 90 + 'ms';
-    el.addEventListener('transitionend', () => { el.classList.remove('reveal', 'in'); el.style.transitionDelay = ''; }, { once: true }); // give hover its own transition back
+    if (el.matches('li, .btile, .pf-real a')) el.style.transitionDelay = [...el.parentNode.children].indexOf(el) % 4 * 60 + 'ms';
+    // Give hover its own transition back. Keep 'in': fx.js (.rv) needs it to stay visible.
+    el.addEventListener('transitionend', e => { if (e.target === el && el.classList.contains('in')) { el.classList.remove('reveal'); el.style.transitionDelay = ''; } });
     io.observe(el);
-  }
-  // Headlines below the fold appear word by word (plain-text h2 only)
-  for (const h of document.querySelectorAll('main h2')) {
-    if (h.children.length || h.getBoundingClientRect().top < innerHeight) continue;
-    const words = h.textContent.trim().split(/\s+/);
-    h.textContent = '';
-    words.forEach((w, i) => {
-      const s = document.createElement('span');
-      s.className = 'w'; s.style.setProperty('--i', i); s.textContent = w;
-      h.append(i ? ' ' : '', s);
-    });
-    h.classList.add('tw', 'tw-wait');
-    io.observe(h);
   }
 })();

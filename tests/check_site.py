@@ -113,6 +113,8 @@ def check_redirects():
 
 def check_nav():
     errs = []
+    if re.search(r"classList\.remove\([^)]*'in'", (ROOT / "assets/site.js").read_text()):
+        errs.append("site.js removes 'in': .rv cards from fx.js would vanish after their reveal")
     for f in ROOT.glob("*.html"):
         if f.name in REDIRECTS:
             continue
