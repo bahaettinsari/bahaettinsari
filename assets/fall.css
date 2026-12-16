@@ -205,3 +205,15 @@
   .fall-brief { grid-template-columns: 1fr; }
   .fall-head { padding-top: 3rem; }
 }
+
+/* Portfolio: echte Projekte über den fiktiven Beispielen */
+.pf { margin-bottom: 4rem; }
+.pf h2 { font-size: clamp(1.7rem, 3.4vw, 2.5rem); margin-bottom: 1.2rem; }
+.pf .fall-tag { margin-bottom: 1.2rem; }
+.pf .bgrid { margin-bottom: 0; }
+.pf-real { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 17rem), 1fr)); gap: 1.25rem; }
+.pf-real a { display: grid; gap: .45rem; align-content: start; padding: 1.5rem; background: var(--surface); border: 1px solid var(--line); border-radius: 18px; transition: transform .25s var(--ease), box-shadow .25s var(--ease); }
+.pf-real a:hover { transform: translateY(-4px); box-shadow: var(--shadow); }
+.pf-real h3 { font-family: var(--serif); font-size: 1.45rem; overflow-wrap: anywhere; }
+.pf-real span:not(.label) { color: var(--muted); }
+.pf-real b { margin-top: .6rem; color: var(--accent); font-weight: 600; font-size: .95rem; }

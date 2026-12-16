@@ -119,8 +119,8 @@ def check_nav():
         t = f.read_text(encoding="utf-8")
         if re.search(r'href="[^"]*konzept(-[a-z0-9]+)?\.html', t):
             errs.append(f"{f.name} still links konzept*.html")
-        if 'class="top"' in t and not re.search(r'<nav aria-label="Hauptnavigation"><a href="[^"]*branchen\.html"', t):
-            errs.append(f"{f.name} main nav does not start with Branchen")
+        if 'class="top"' in t and not re.search(r'<nav aria-label="Hauptnavigation"><a href="[^"]*"[^>]*>Start</a><a href="[^"]*branchen\.html"[^>]*>Portfolio</a>', t):
+            errs.append(f"{f.name} main nav does not start with Start, Portfolio")
         if f.name != "datenschutz.html" and "assets/theme.css" not in t:
             errs.append(f"{f.name} lacks light theme")
         for n in BANNED_NAMES:
