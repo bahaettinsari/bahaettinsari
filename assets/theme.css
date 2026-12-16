@@ -53,3 +53,11 @@ body { background: var(--bg); }
 /* Fließtext-Links sichtbar machen (globales a hat keinen Unterstrich) */
 .bullets a, .row h3 span a { text-decoration: underline; text-decoration-color: var(--accent); text-decoration-thickness: 1.5px; text-underline-offset: 3px; }
 .bullets a:hover, .row h3 span a:hover { color: var(--accent); }
+
+/* Überschriften: Wörter kommen nacheinander aus leichter Unschärfe. h1 sofort, h2 beim Scrollen (Klasse tw-wait aus site.js). */
+.tw .w { display: inline-block; animation: tw .75s calc(var(--i) * 90ms) var(--ease) both; }
+.tw-wait .w { animation-play-state: paused; }
+@keyframes tw { from { opacity: 0; filter: blur(8px); transform: translateY(.35em); } }
+.story mark.reveal { opacity: 1; transform: none; background-size: 0 .5em; transition: background-size .9s .3s var(--ease); }
+.story mark.reveal.in { background-size: 100% .5em; }
+@media (prefers-reduced-motion: reduce) { .tw .w { animation: none; } }
