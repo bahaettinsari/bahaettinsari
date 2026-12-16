@@ -1,22 +1,25 @@
-/* Helles Theme: Weiß, Nachtblau, Kobalt. Wird NACH site.css geladen und überschreibt dessen dunkle Werte. */
+/* Dunkles Theme: Schwarz, Glas, Elektroblau. Wird NACH site.css geladen. */
 :root {
-  color-scheme: light;
-  --bg: #FFFFFF;
-  --surface: #FFFFFF;
-  --surface-2: #F2F4F7;
-  --ink: #10151F;
-  --muted: #535B69;
-  --line: #E1E5EB;
-  --line-2: #C9D0DA;
-  --accent: #1F45E0;      /* Kobalt (Inhaber 2026-12-16), Kontrast auf Weiß über WCAG AA */
-  --accent-soft: #DFE6FF;
-  --on-accent: #FFFFFF;
+  color-scheme: dark;
+  --bg: #000000;
+  --surface: #101216;
+  --surface-2: #1A1D23;
+  --ink: #F5F5F7;
+  --muted: #A3A7B0;
+  --line: #22262D;
+  --line-2: #363B45;
+  --accent: #6C9BFF;      /* Elektroblau, auf Schwarz über WCAG AA */
+  --accent-soft: #15265A;
+  --on-accent: #000000;
+  --glow: linear-gradient(100deg, #3B6CFF, #5CC8FF 60%, #E9F7FF);
   --head: "Inter Tight", system-ui, sans-serif;
-  --shadow: 0 1px 2px #10151F0d, 0 12px 32px -12px #10151F29;
+  --shadow: 0 24px 60px -20px #000;
 }
 
 body { background: var(--bg); color: var(--ink); }
-.top { background: #FFFFFFe0; }
+/* Schwebende Glas-Navigation */
+.top { top: .75rem; background: none; border: 0; backdrop-filter: none; margin-top: .75rem; }
+.top .wrap { height: 3.5rem; padding: 0 1.1rem 0 1.4rem; border-radius: 99px; background: #14161cb8; border: 1px solid #ffffff1f; backdrop-filter: blur(22px) saturate(180%); -webkit-backdrop-filter: blur(22px) saturate(180%); }
 .top nav a[aria-current="page"], .top nav a:hover { background: var(--surface-2); }
 .dot::before { box-shadow: none; animation: none; }
 h1, h2, .fall-head h1 { font-family: var(--head); font-weight: 700; letter-spacing: -.028em; word-spacing: .05em; }
@@ -24,8 +27,8 @@ h1, h2, .fall-head h1 { font-family: var(--head); font-weight: 700; letter-spaci
 h2 { font-size: clamp(2rem, 4.4vw, 3.3rem); letter-spacing: -.025em; line-height: 1.08; }
 h3 { font-weight: 600; }
 .btn { border-color: var(--line-2); }
-.btn.p { background: var(--accent); border-color: var(--accent); color: var(--on-accent); }
-.btn.p:hover { background: var(--ink); border-color: var(--ink); }
+.btn.p { background: var(--ink); border-color: var(--ink); color: #000; }
+.btn.p:hover { background: #fff; border-color: #fff; box-shadow: 0 0 32px #6c9bff8c; }
 .cookie { box-shadow: var(--shadow); }
 .cookie button { background: var(--surface-2); }
 :focus-visible { outline-color: var(--accent); }
