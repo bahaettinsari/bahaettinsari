@@ -8,7 +8,7 @@
 .u-hero .sub { color: #b4b9c4; font-size: 1.25rem; max-width: 34rem; }
 .u-foto { position: relative; container-type: inline-size; width: 100%; border-radius: 2rem; overflow: hidden; color: #fff; box-shadow: 0 0 0 1px #ffffff26, 0 40px 110px -20px #2a5bff99; animation: u-in 1s .15s var(--ease) both, u-float 7s 1.2s ease-in-out infinite alternate; }
 .u-foto img { display: block; width: 100%; height: auto; }
-/* Schrift liegt als Text über dem Foto, das Bild selbst bleibt unverändert */
+/* Schrift liegt als Text über dem Foto */
 .u-sky { position: absolute; inset: 9% 0 auto; text-align: center; line-height: 1; text-shadow: 0 2px 22px #14224db3, 0 1px 4px #14224d8c; }
 .u-sky span { display: block; margin-bottom: 1.6cqw; font-size: 7cqw; font-weight: 600; letter-spacing: -.02em; animation: u-rise .8s .6s var(--ease) both; }
 .u-sky b { display: block; font-size: 14.4cqw; font-weight: 700; letter-spacing: -.045em; animation: u-rise .9s .75s var(--ease) both; }

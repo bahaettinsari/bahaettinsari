@@ -94,7 +94,7 @@
 .m-res { display: grid; gap: .15rem; }
 .m-res .m-url { font-size: 12px; color: #202124; }
 .m-res .m-url small { color: var(--pm); }
-.m-res h5 { font-size: 17px; font-weight: 400; color: #1a0dab; }
+.m-res .m-title { font-size: 17px; font-weight: 400; color: #1a0dab; }
 .m-res p { font-size: 12.5px; color: #4d5156; }
 .m-res .m-spon { font-weight: 700; font-size: 12px; }
 .m-res .m-links { display: flex; gap: .8rem; flex-wrap: wrap; font-size: 12.5px; color: #1a0dab; }

@@ -28,25 +28,25 @@
 .n-stage figcaption { position: relative; z-index: 1; margin-top: 1.9rem; color: var(--muted); font-size: 1rem; line-height: 1.45; }
 .n-stage figcaption b { display: block; color: var(--ink); font-size: 1.2rem; letter-spacing: -.015em; }
 /* Schrift in cqw: der Bildschirminhalt wächst mit dem Telefon */
-.n-phone { container-type: inline-size; position: relative; display: flex; flex-direction: column; aspect-ratio: 9 / 17.5; border-radius: 2.6rem; overflow: hidden; text-align: left; line-height: 1.3; background: #fff; color: #15171c; box-shadow: 0 0 0 2px #50596b, 0 0 0 9px #0a0c10, 0 0 0 10px #39404e, 0 40px 90px -10px #000; transform: perspective(1600px) rotateY(var(--ry, 0deg)); }
+.n-phone { container-type: inline-size; position: relative; display: flex; flex-direction: column; aspect-ratio: 9 / 17.5; border-radius: 2.6rem; overflow: hidden; text-align: left; line-height: 1.3; background: linear-gradient(#0c1226, #080b16); color: #fff; box-shadow: 0 0 0 2px #50596b, 0 0 0 9px #0a0c10, 0 0 0 10px #39404e, 0 40px 90px -10px #000; transform: perspective(1600px) rotateY(var(--ry, 0deg)); }
 .n-phone::before { content: ""; position: absolute; z-index: 2; top: .7rem; left: 50%; width: 32%; height: 1.35rem; margin-left: -16%; border-radius: 99px; background: #000; }
 .n-phone img { width: 100%; flex: 1; min-height: 0; object-fit: cover; }
-.n-phone .s-btn { margin: 5cqw 6cqw 7cqw; padding: 4.4cqw; border-radius: 99px; text-align: center; font-size: 5.6cqw; font-weight: 600; background: #1f4fd8; color: #fff; }
-.s-q { margin: 17cqw 6cqw 0; padding: 3.6cqw 5cqw; border: 1px solid #d5d9e2; border-radius: 99px; font-size: 5cqw; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-.s-res { display: grid; gap: 1.8cqw; padding: 5.5cqw 6cqw; font-size: 5.2cqw; color: #454b57; }
-.s-res small { font-size: 4.8cqw; } .s-res strong { font-size: 7.2cqw; font-weight: 600; line-height: 1.18; color: #1a3fb0; }
+.n-phone .s-btn { margin: 5cqw 6cqw 7cqw; padding: 4.4cqw; border-radius: 99px; text-align: center; font-size: 5.6cqw; font-weight: 600; background: linear-gradient(100deg, #2450d8, #2f6bff); color: #fff; }
+.s-q { margin: 17cqw 6cqw 0; padding: 3.6cqw 5cqw; border: 1px solid #ffffff2e; border-radius: 99px; font-size: 5cqw; background: #ffffff12; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.s-res { display: grid; gap: 1.8cqw; padding: 5.5cqw 6cqw; font-size: 5.2cqw; color: #b9c0d0; }
+.s-res small { font-size: 4.8cqw; } .s-res strong { font-size: 7.2cqw; font-weight: 600; line-height: 1.18; color: #8fbcff; }
 .s-reel { background: #000; color: #fff; }
 .s-reel img { position: absolute; inset: 0; height: 100%; }
 .s-reel::after { content: ""; position: absolute; inset: 0; background: linear-gradient(#0009, transparent 26%, transparent 42%, #000d 78%); }
 .s-acc { position: absolute; z-index: 2; top: 3.4rem; left: 1rem; display: flex; align-items: center; gap: .5rem; font-size: 5.6cqw; font-weight: 600; }
-.s-acc i { display: grid; place-items: center; width: 10cqw; height: 10cqw; border-radius: 50%; background: #7a4b2a; font-style: normal; font-size: 5cqw; }
+.s-acc i { display: grid; place-items: center; width: 10cqw; height: 10cqw; border-radius: 50%; background: #3b5bff; font-style: normal; font-size: 5cqw; }
 .s-hook { position: absolute; z-index: 2; inset: auto 0 0; display: grid; }
 .s-hook p { margin: 0 6cqw; font-size: 10.4cqw; font-weight: 700; letter-spacing: -.02em; line-height: 1.1; color: #fff; }
 .s-hook em { font-style: normal; color: #8fd0ff; }
 .n-phone .s-hook .s-btn { background: #fff; color: #111; }
 .s-brand { margin: 16cqw 0 4cqw; text-align: center; font-size: 6.6cqw; font-weight: 700; }
-.s-prod { display: grid; grid-template-columns: 1fr auto; gap: 1cqw 3cqw; padding: 5cqw 6cqw 0; font-size: 5.2cqw; color: #454b57; }
-.s-prod strong, .s-prod b { font-size: 6.4cqw; font-weight: 700; color: #15171c; white-space: nowrap; } .s-prod span { grid-column: 1 / -1; }
+.s-prod { display: grid; grid-template-columns: 1fr auto; gap: 1cqw 3cqw; padding: 5cqw 6cqw 0; font-size: 5.2cqw; color: #b9c0d0; }
+.s-prod strong, .s-prod b { font-size: 6.4cqw; font-weight: 700; color: #fff; white-space: nowrap; } .s-prod span { grid-column: 1 / -1; }
 .n-bars { position: absolute; z-index: 2; top: 2.6rem; left: 1rem; right: 1rem; height: 3px; border-radius: 3px; background: linear-gradient(#fff, #fff) 0 / 0 100% no-repeat #ffffff4d; animation: story 5s linear infinite; }
 @keyframes story { to { background-size: 100% 100%; } }
 .n-note { position: relative; padding: 1.6rem 0 0; font-size: .8rem; color: var(--muted); }
@@ -148,6 +148,8 @@ main.wrap .h-contact { width: 100%; }
 /* Über mich: das ganze Foto ist die Kachel, Schrift im Himmel */
 .t-me { aspect-ratio: 3 / 4; min-height: 0; padding: 0; color: #fff; justify-content: start; }
 .t-me img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; transition: transform .9s var(--ease); }
+/* Person mittig unter der Schrift */
+.t-me img, .u-foto img { scale: 1.065; transform-origin: 100% 100%; }
 .t-me:hover img { transform: scale(1.03); }
 .t-me > div { position: relative; z-index: 1; padding: 9% 7% 0; text-align: center; text-shadow: 0 2px 22px #14224db3, 0 1px 4px #14224d8c; }
 .t-me h3 { margin: 0 0 .5rem; font-size: clamp(2.8rem, 5.4vw, 4.2rem); letter-spacing: -.045em; line-height: 1; }
