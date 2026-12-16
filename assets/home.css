@@ -21,3 +21,16 @@
 .u-hero > * { animation: rise .7s var(--ease) both; }
 @media (max-width: 900px) { .u-hero, .u-story { grid-template-columns: 1fr; } .u-story .u-cv { grid-column: 1; } .u-hero .t-me { justify-self: start; } .u-hero .t-me img { width: 11rem; } }
 @media (prefers-reduced-motion: reduce) { .u-hero > * { animation: none; } }
+
+/* Bühne wie auf der Startseite */
+.u-hero { position: relative; }
+.u-hero::before { content: ""; position: absolute; z-index: -1; inset: -6rem auto -6rem 50%; width: 100vw; margin-left: -50vw; background: radial-gradient(46rem 24rem at 72% 60%, #2a5bff80, transparent 70%), radial-gradient(30rem 18rem at 20% 80%, #00b7ff33, transparent 70%); -webkit-mask-image: linear-gradient(#000 60%, transparent); mask-image: linear-gradient(#000 60%, transparent); animation: none !important; }
+.u-story { grid-template-columns: minmax(0, 1fr); gap: 2rem; } .u-story .u-cv { grid-column: 1; }
+.u-story h2 { font-size: clamp(2.3rem, 5.6vw, 4.4rem); letter-spacing: -.035em; }
+.story { max-width: 60rem; gap: 1.8rem; font-size: clamp(1.35rem, 2.6vw, 2.1rem); font-weight: 500; line-height: 1.35; letter-spacing: -.015em; color: #aeb4c0; }
+.story mark { color: #fff; background: none; }
+.path li { grid-template-columns: 7rem 1fr; margin-bottom: 1rem; padding: 1.6rem 1.8rem; border: 0; border-radius: 1.7rem; background: #101216; box-shadow: inset 0 0 0 1px #ffffff12; }
+.path b { font-size: 1.9rem; font-weight: 700; letter-spacing: -.03em; line-height: 1.1; } .path h3 { font-size: 1.5rem; font-weight: 700; letter-spacing: -.025em; } .path p { font-size: 1.05rem; }
+.tools { gap: .8rem; } .tools li { padding: .8rem 1.4rem; font-size: clamp(1.05rem, 1.8vw, 1.35rem); font-weight: 600; border: 0; background: #ffffff12; box-shadow: inset 0 0 0 1px #ffffff1c; transition: background .3s, box-shadow .3s; } .tools li:hover { background: #2a5bff59; box-shadow: inset 0 0 0 1px #6c9bff, 0 0 30px #3b6cff80; }
+@media (max-width: 560px) { .path li { grid-template-columns: 1fr; gap: .4rem; padding: 1.3rem; } }
+main.wrap .h-contact { margin-top: clamp(5rem, 11vw, 8rem); }

@@ -73,7 +73,7 @@ a.tile:hover { transform: scale(1.012); box-shadow: inset 0 0 0 1px #ffffff3d, 0
 .tile .t-tools { color: #d5d8df; font-weight: 500; }
 .t-me { background: linear-gradient(165deg, #8fc9ff, #3767f5 62%, #1d3fc0); color: #04102f; }
 .t-me p { color: #071a4a; font-weight: 500; }
-.t-me img { -webkit-mask-image: linear-gradient(90deg, transparent, #000 14%, #000 86%, transparent); mask-image: linear-gradient(90deg, transparent, #000 14%, #000 86%, transparent); width: min(62%, 15.5rem); height: auto; align-self: center; margin-bottom: calc(clamp(1.4rem, 3vw, 2.2rem) * -1); }
+.t-me img { -webkit-mask-image: linear-gradient(90deg, transparent, #000 7%, #000 93%, transparent); mask-image: linear-gradient(90deg, transparent, #000 7%, #000 93%, transparent); width: min(62%, 15.5rem); height: auto; align-self: center; margin-bottom: calc(clamp(1.4rem, 3vw, 2.2rem) * -1); }
 .t-strip { margin-inline: calc(clamp(1.4rem, 3vw, 2.2rem) * -1); overflow: hidden; }
 .t-strip > div { display: flex; gap: .9rem; width: max-content; animation: strip 45s linear infinite; }
 .t-strip img { width: 13rem; height: 16rem; object-fit: cover; border-radius: 1.3rem; }
