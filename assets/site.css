@@ -268,6 +268,14 @@ footer a:hover { color: var(--ink); }
 .cookie[hidden] { display: none; }
 .cookie p { margin: 0 0 .9rem; color: var(--muted); }
 .cookie b { color: var(--ink); font-weight: 600; }
+.cookie details { margin: 0 0 .9rem; }
+.cookie { max-height: calc(100vh - 2rem); overflow-y: auto; }
+.cookie summary::before, .cookie summary::after { content: none !important; }
+.cookie details { border: 0; padding: 0; }
+.cookie summary { min-height: 1.75rem; color: var(--ink); text-decoration: underline; text-underline-offset: .2em; cursor: pointer; }
+.cookie ul { max-height: 34vh; overflow-y: auto; margin: .5rem 0 0; padding-left: 1.1rem; color: var(--muted); font-size: .85rem; }
+.cookie li { margin-bottom: .35rem; }
+.cookie p a { color: inherit; text-decoration: underline; }
 .cookie .btns { display: flex; gap: .6rem; flex-wrap: wrap; }
 .cookie button { flex: 1 1 8rem; min-height: 2.75rem; padding: 0 1rem; border-radius: 8px; border: 1px solid var(--line); background: #1a1a1a; color: var(--ink); font: 500 .8rem var(--mono); cursor: pointer; transition: border-color .2s; }
 .cookie button:hover { border-color: var(--muted); }

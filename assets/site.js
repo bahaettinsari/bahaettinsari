@@ -9,13 +9,17 @@
   });
   // Cookie consent: "Ablehnen" and "Akzeptieren" are equally prominent; choice is stored locally and can be changed in the footer.
   const banner = document.getElementById('cookie-banner');
-  const get = () => { try { return localStorage.getItem('consent'); } catch (e) { return null; } };
-  const set = v => { try { localStorage.setItem('consent', v); } catch (e) {} };
+  const set = v => { try { localStorage.setItem('consent-v2', JSON.stringify({ v, t: Date.now() })); localStorage.removeItem('consent'); } catch (e) {} };
+  // Ohne gültige Einwilligung bleiben keine Analytics-Cookies zurück (Widerruf, Ablauf nach 12 Monaten).
+  if (consentState() !== 'granted') document.cookie.split('; ').forEach(c => {
+    const n = c.split('=')[0];
+    if (/^_ga(_|$)/.test(n)) for (const d of ['', '; domain=' + location.hostname]) document.cookie = n + '=; max-age=0; path=/' + d;
+  });
   if (!banner) return;
-  if (!get()) banner.hidden = false;
+  if (!consentState()) banner.hidden = false;
   document.getElementById('cookie-accept').addEventListener('click', () => { set('granted'); banner.hidden = true; loadGTM(); });
   document.getElementById('cookie-deny').addEventListener('click', () => {
-    const wasGranted = get() === 'granted';
+    const wasGranted = consentState() === 'granted';
     set('denied'); banner.hidden = true;
     if (wasGranted) location.reload(); // unload GTM that is already running
   });

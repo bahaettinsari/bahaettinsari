@@ -25,6 +25,11 @@
     p, li { color: #C6CAD3; }
     ul { padding-left: 1.2rem; }
     a { color: var(--ink); }
+    .tbl { overflow-x: auto; }
+    table { width: 100%; border-collapse: collapse; font-size: .92rem; }
+    th, td { padding: .6rem .8rem .6rem 0; border-bottom: 1px solid var(--line); text-align: left; vertical-align: top; color: #C6CAD3; }
+    .box { margin: 1.4rem 0; padding: .2rem 1.2rem; border: 1px solid #363B45; border-radius: 1rem; background: #101216; }
+    code { overflow-wrap: anywhere; }
     button { min-height: 2.75rem; padding: 0 1rem; border-radius: 99px; border: 1px solid #363B45; background: #1A1D23; color: var(--ink); font: 500 .8rem var(--mono); cursor: pointer; }
     button:hover { border-color: var(--muted); }
     button:focus-visible, a:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
@@ -35,44 +40,83 @@
 <main>
   <a class="back" href="./">← Zurück zur Startseite</a>
   <h1>Datenschutzerklärung</h1>
-  <p class="stand">Stand: Dezember 2026</p>
+  <p class="stand">Stand: 16. Dezember 2026</p>
+
+  <h2>Das Wichtigste in Kürze</h2>
+  <ul>
+    <li>Statistik-Cookies gibt es nur, wenn Sie zustimmen. Ohne Ihre Zustimmung wird nichts von Google geladen.</li>
+    <li>Ich nutze keine personalisierte Werbung und keine Werbe-Cookies.</li>
+    <li>Sie können Ihre Einwilligung jederzeit <a href="#widerruf">mit einem Klick widerrufen</a>.</li>
+    <li>Für Fragen und Ihre Rechte genügt eine formlose <a href="mailto:bahaettinsari.de@gmail.com">E-Mail</a>.</li>
+  </ul>
 
   <h2>1. Verantwortlicher</h2>
   <p>Bahaettin Sari<br>Wiesbaden, Deutschland<br>E-Mail: <a href="mailto:bahaettinsari.de@gmail.com">bahaettinsari.de@gmail.com</a></p>
-  <p>Diese Website ist ein persönliches Portfolio. Ich verarbeite personenbezogene Daten nur, soweit es für den Betrieb der Seite nötig ist oder Sie eingewilligt haben.</p>
+  <p>Diese Website ist ein persönliches Portfolio für Bewerbungen. Ich verarbeite personenbezogene Daten nur, soweit es für den Betrieb der Seite oder die Beantwortung Ihrer Nachricht nötig ist oder Sie eingewilligt haben. Diese Erklärung gilt für <code>bahaettinsari.github.io</code> und alle Unterseiten.</p>
 
   <h2>2. Hosting über GitHub Pages</h2>
-  <p>Diese Website wird über GitHub Pages bereitgestellt (GitHub, Inc., 88 Colin P. Kelly Jr. Street, San Francisco, CA 94107, USA). Beim Aufruf der Seite verarbeitet GitHub technisch notwendige Daten, insbesondere Ihre IP-Adresse, Datum und Uhrzeit des Zugriffs, die aufgerufene Seite sowie Browser- und Geräteinformationen. Dies dient der sicheren und stabilen Auslieferung der Website.</p>
-  <p>Rechtsgrundlage ist mein berechtigtes Interesse an einer zuverlässigen Bereitstellung der Website (Art. 6 Abs. 1 lit. f DSGVO). Dabei können Daten in die USA übermittelt werden; GitHub stützt diese Übermittlung auf die Standardvertragsklauseln der EU-Kommission (Art. 46 Abs. 2 lit. c DSGVO). Weitere Informationen: <a href="https://docs.github.com/de/site-policy/privacy-policies/github-general-privacy-statement" rel="noopener">Datenschutzerklärung von GitHub</a>.</p>
+  <p>Diese Website wird über GitHub Pages bereitgestellt. Anbieter sind GitHub B.V., Prins Bernhardplein 200, 1097 JB Amsterdam, Niederlande, und GitHub, Inc., 88 Colin P. Kelly Jr. Street, San Francisco, CA 94107, USA.</p>
+  <ul>
+    <li><b>Daten:</b> IP-Adresse, Datum und Uhrzeit des Zugriffs, aufgerufene Seite, zuvor besuchte Seite sowie Browser- und Geräteinformationen. GitHub speichert die IP-Adresse nach eigenen Angaben zu Sicherheitszwecken.</li>
+    <li><b>Zweck:</b> sichere und stabile Auslieferung der Website.</li>
+    <li><b>Rechtsgrundlage:</b> mein berechtigtes Interesse an einer zuverlässigen und sicheren Website (Art. 6 Abs. 1 lit. f DSGVO).</li>
+    <li><b>Speicherdauer:</b> Sie wird von GitHub festgelegt. Ich selbst habe keinen Zugriff auf diese Protokolle.</li>
+    <li><b>Übermittlung in die USA:</b> GitHub, Inc. ist nach eigenen Angaben unter dem EU-US Data Privacy Framework zertifiziert (Art. 45 DSGVO) und nutzt zusätzlich Standardvertragsklauseln der EU-Kommission (Art. 46 Abs. 2 lit. c DSGVO).</li>
+  </ul>
+  <p>Weitere Informationen: <a href="https://docs.github.com/de/site-policy/privacy-policies/github-general-privacy-statement" rel="noopener">Datenschutzerklärung von GitHub</a>.</p>
 
-  <h2>3. Schriftarten</h2>
+  <h2>3. Verschlüsselung und Schriftarten</h2>
+  <p>Die Website wird verschlüsselt über HTTPS übertragen.</p>
   <p>Die verwendeten Schriftarten (Inter Tight, Geist Mono) sind lokal auf diesem Server eingebunden. Beim Laden der Schriften wird keine Verbindung zu Servern von Google oder anderen Dritten aufgebaut. Die Schriften stehen unter der SIL Open Font License 1.1 (<a href="fonts/OFL-InterTight.txt">Inter Tight</a>, <a href="fonts/OFL-GeistMono.txt">Geist Mono</a>).</p>
 
   <h2>4. Speicherung Ihrer Cookie-Auswahl</h2>
-  <p>Ihre Entscheidung im Cookie-Banner („Akzeptieren“ oder „Ablehnen“) wird im lokalen Speicher Ihres Browsers (localStorage) unter dem Schlüssel <code>consent</code> gespeichert, damit das Banner nicht bei jedem Besuch erneut erscheint. Diese Information verlässt Ihr Gerät nicht und bleibt gespeichert, bis Sie sie ändern oder Ihre Browserdaten löschen. Die Speicherung ist unbedingt erforderlich, um Ihre Auswahl zu respektieren (§ 25 Abs. 2 Nr. 2 TDDDG; Art. 6 Abs. 1 lit. c DSGVO).</p>
+  <p>Ihre Entscheidung im Cookie-Banner wird zusammen mit dem Zeitpunkt im lokalen Speicher Ihres Browsers (localStorage, Schlüssel <code>consent-v2</code>) gespeichert, damit das Banner nicht bei jedem Besuch erneut erscheint. Diese Information verlässt Ihr Gerät nicht. Sie gilt 12 Monate; danach frage ich erneut. Sie können sie jederzeit ändern oder über Ihre Browserdaten löschen.</p>
+  <p>Die Speicherung ist unbedingt erforderlich, um Ihre Auswahl zu respektieren (§ 25 Abs. 2 Nr. 2 TDDDG; Art. 6 Abs. 1 lit. c DSGVO).</p>
 
-  <h2>5. Google Tag Manager und Statistik (nur mit Einwilligung)</h2>
-  <p>Mit Ihrer Einwilligung nutze ich den Google Tag Manager der Google Ireland Limited, Gordon House, Barrow Street, Dublin 4, Irland („Google“). Über den Tag Manager kann Google Analytics 4 geladen werden, um zu verstehen, wie die Website genutzt wird (z. B. aufgerufene Abschnitte, Verweildauer, ungefährer Standort, Gerätetyp). Dabei werden Cookies bzw. ähnliche Technologien eingesetzt und Daten, einschließlich Ihrer IP-Adresse, an Google übertragen. Eine Übermittlung in die USA (Google LLC) ist möglich; sie stützt sich auf den Angemessenheitsbeschluss der EU-Kommission zum EU-US Data Privacy Framework (Art. 45 DSGVO) und ergänzend auf Standardvertragsklauseln (Art. 46 Abs. 2 lit. c DSGVO).</p>
-  <p>Mit Google habe ich die Datenverarbeitungsbedingungen für Google Analytics abgeschlossen (Vertrag zur Auftragsverarbeitung nach Art. 28 DSGVO).</p>
-  <p>Datensparsame Einstellungen in Google Analytics:</p>
+  <h2>5. Google Tag Manager und Google Analytics 4 (nur mit Einwilligung)</h2>
+  <p>Beide Dienste werden <b>erst geladen, nachdem Sie im Cookie-Banner auf „Akzeptieren“ geklickt haben</b>. Anbieter ist die Google Ireland Limited, Gordon House, Barrow Street, Dublin 4, Irland („Google“).</p>
+  <ul>
+    <li><b>Zweck:</b> Ich möchte verstehen, wie die Website genutzt wird, und sie verbessern.</li>
+    <li><b>Daten:</b> aufgerufene Seiten, Klicks (z. B. auf E-Mail- und LinkedIn-Links), Scrolltiefe, Verweildauer, Herkunftsseite, Gerätetyp, Browser, ungefährer Standort (Land und Region) sowie eine zufällige Kennung in den Cookies. Beim Abruf wird technisch bedingt Ihre IP-Adresse übertragen; Google Analytics speichert IP-Adressen von Nutzern in der EU nach Angaben von Google nicht.</li>
+    <li><b>Rechtsgrundlage:</b> Ihre Einwilligung (Art. 6 Abs. 1 lit. a DSGVO, § 25 Abs. 1 TDDDG).</li>
+    <li><b>Auftragsverarbeitung:</b> Ich habe die Datenverarbeitungsbedingungen von Google abgeschlossen (Art. 28 DSGVO).</li>
+    <li><b>Übermittlung in die USA:</b> Eine Übermittlung an die Google LLC ist möglich. Sie stützt sich auf den Angemessenheitsbeschluss der EU-Kommission zum EU-US Data Privacy Framework (Art. 45 DSGVO) und ergänzend auf Standardvertragsklauseln (Art. 46 Abs. 2 lit. c DSGVO).</li>
+  </ul>
+
+  <h3>Verwendete Cookies</h3>
+  <div class="tbl" tabindex="0" role="region" aria-label="Verwendete Cookies">
+  <table>
+    <thead><tr><th scope="col">Name</th><th scope="col">Zweck</th><th scope="col">Laufzeit</th></tr></thead>
+    <tbody>
+      <tr><td><code>_ga</code></td><td>unterscheidet Besucher anhand einer zufälligen Kennung</td><td>bis zu 2 Jahre</td></tr>
+      <tr><td><code>_ga_9TZMW62MY9</code></td><td>speichert den Stand der aktuellen Sitzung</td><td>bis zu 2 Jahre</td></tr>
+    </tbody>
+  </table>
+  </div>
+  <p>Widerrufen Sie Ihre Einwilligung oder läuft sie ab, löscht die Website diese Cookies beim nächsten Seitenaufruf.</p>
+
+  <h3>Datensparsame Einstellungen</h3>
   <ul>
     <li>Google Signals ist deaktiviert; Daten werden nicht mit Google-Konten verknüpft.</li>
     <li>Personalisierte Werbung ist für alle Regionen deaktiviert; es besteht keine Verknüpfung mit Google Ads.</li>
+    <li>Die Erfassung von Nutzern bereitgestellter Daten (z. B. E-Mail-Adresse oder Telefonnummer) ist deaktiviert.</li>
     <li>Die detaillierte Erfassung von Standort- und Gerätedaten ist deaktiviert.</li>
     <li>Die Datenweitergabe an Google für eigene Zwecke (Produktverbesserung, Benchmarking, Support-Zugriff, Empfehlungen) ist deaktiviert.</li>
-    <li>Daten auf Nutzer- und Ereignisebene werden nach 2 Monaten automatisch gelöscht; zusammengefasste Statistiken bleiben erhalten.</li>
+    <li>Daten auf Nutzer- und Ereignisebene werden nach 2 Monaten automatisch gelöscht. Ein erneuter Besuch verlängert diese Frist nicht. Zusammengefasste Statistiken bleiben erhalten.</li>
+    <li>Verknüpft ist nur die Google Search Console. Sie liefert mir zusammengefasste Zahlen zur Google-Suche, keine Daten über einzelne Personen.</li>
   </ul>
-  <p>Der Tag Manager wird <b>erst geladen, nachdem Sie im Cookie-Banner auf „Akzeptieren“ geklickt haben</b>. Rechtsgrundlage ist Ihre Einwilligung (Art. 6 Abs. 1 lit. a DSGVO, § 25 Abs. 1 TDDDG).</p>
-  <h3>Einwilligung widerrufen</h3>
-  <p>Sie können Ihre Einwilligung jederzeit mit Wirkung für die Zukunft widerrufen – hier oder über „Cookie-Einstellungen“ im Footer der Startseite.</p>
+
+  <h3 id="widerruf">Einwilligung widerrufen</h3>
+  <p>Die Einwilligung ist freiwillig. Ohne sie können Sie die Website vollständig nutzen. Sie können sie jederzeit mit Wirkung für die Zukunft widerrufen: hier oder über „Cookie-Einstellungen“ am Ende jeder anderen Seite. Die Verarbeitung bis zum Widerruf bleibt rechtmäßig.</p>
   <p><button type="button" id="revoke">Einwilligung widerrufen</button><span id="revoke-status" role="status"></span></p>
-  <p>Weitere Informationen: <a href="https://policies.google.com/privacy?hl=de" rel="noopener">Datenschutzerklärung von Google</a>.</p>
+  <p>Weitere Informationen: <a href="https://policies.google.com/privacy?hl=de" rel="noopener">Datenschutzerklärung von Google</a>, <a href="https://policies.google.com/technologies/partner-sites?hl=de" rel="noopener">So nutzt Google Daten von Websites</a>.</p>
 
   <h2>6. Kontakt per E-Mail</h2>
-  <p>Wenn Sie mir eine E-Mail schreiben, verarbeite ich Ihre Angaben (z. B. Name, E-Mail-Adresse, Inhalt der Nachricht), um Ihre Anfrage zu beantworten. Rechtsgrundlage ist Art. 6 Abs. 1 lit. b DSGVO, sofern es um eine mögliche Zusammenarbeit oder Beschäftigung geht, sonst mein berechtigtes Interesse an der Beantwortung (Art. 6 Abs. 1 lit. f DSGVO). Ich lösche die Daten, sobald sie nicht mehr benötigt werden und keine gesetzlichen Aufbewahrungspflichten bestehen.</p>
+  <p>Wenn Sie mir eine E-Mail schreiben, verarbeite ich Ihre Angaben (z. B. Name, E-Mail-Adresse, Inhalt der Nachricht), um Ihre Anfrage zu beantworten. Rechtsgrundlage ist Art. 6 Abs. 1 lit. b DSGVO, sofern es um eine mögliche Zusammenarbeit oder Beschäftigung geht, sonst mein berechtigtes Interesse an der Beantwortung (Art. 6 Abs. 1 lit. f DSGVO).</p>
+  <p>Mein Postfach liegt bei Google (Gmail). Ihre Nachricht wird deshalb auch auf Servern von Google verarbeitet; für eine mögliche Übermittlung in die USA gelten die Grundlagen aus Abschnitt 5. Ich lösche die Daten, sobald sie nicht mehr benötigt werden und keine gesetzlichen Aufbewahrungspflichten bestehen.</p>
 
   <h2>7. Links zu anderen Websites</h2>
-  <p>Diese Website enthält Links, z. B. zu LinkedIn. Erst wenn Sie einen Link anklicken, werden Daten an den jeweiligen Anbieter übertragen; dafür gilt dessen Datenschutzerklärung.</p>
+  <p>Diese Website enthält Links, z. B. zu LinkedIn. Es sind einfache Links ohne eingebettete Inhalte. Erst wenn Sie einen Link anklicken, werden Daten an den jeweiligen Anbieter übertragen; dafür gilt dessen Datenschutzerklärung.</p>
 
   <h2>8. Ihre Rechte</h2>
   <p>Sie haben das Recht auf:</p>
@@ -81,15 +125,35 @@
     <li>Berichtigung (Art. 16 DSGVO) und Löschung (Art. 17 DSGVO)</li>
     <li>Einschränkung der Verarbeitung (Art. 18 DSGVO)</li>
     <li>Datenübertragbarkeit (Art. 20 DSGVO)</li>
-    <li>Widerspruch gegen Verarbeitungen auf Grundlage berechtigter Interessen (Art. 21 DSGVO)</li>
     <li>Widerruf einer Einwilligung mit Wirkung für die Zukunft (Art. 7 Abs. 3 DSGVO)</li>
+    <li>Beschwerde bei einer Datenschutz-Aufsichtsbehörde (Art. 77 DSGVO)</li>
   </ul>
-  <p>Wenden Sie sich dafür einfach per E-Mail an mich. Außerdem können Sie sich bei einer Datenschutz-Aufsichtsbehörde beschweren, zum Beispiel beim Hessischen Beauftragten für Datenschutz und Informationsfreiheit.</p>
+  <div class="box">
+    <h3>Widerspruchsrecht (Art. 21 DSGVO)</h3>
+    <p>Soweit ich Daten auf Grundlage berechtigter Interessen verarbeite (Art. 6 Abs. 1 lit. f DSGVO), können Sie aus Gründen, die sich aus Ihrer besonderen Situation ergeben, jederzeit widersprechen. Ich verarbeite die Daten dann nicht mehr, es sei denn, es gibt zwingende schutzwürdige Gründe oder die Verarbeitung dient Rechtsansprüchen.</p>
+  </div>
+  <p>Wenden Sie sich dafür einfach per E-Mail an mich. Für mich zuständig ist <a href="https://datenschutz.hessen.de/" rel="noopener">Der Hessische Beauftragte für Datenschutz und Informationsfreiheit</a>; Sie können sich auch an die Aufsichtsbehörde an Ihrem Wohnort wenden.</p>
+
+  <h2>9. Weitere Hinweise</h2>
+  <ul>
+    <li><b>Keine Pflicht:</b> Sie sind nicht verpflichtet, mir Daten bereitzustellen. Ohne die technisch notwendigen Zugriffsdaten kann die Website aber nicht angezeigt werden.</li>
+    <li><b>Keine automatisierte Entscheidung:</b> Es findet keine automatisierte Entscheidungsfindung einschließlich Profiling nach Art. 22 DSGVO statt.</li>
+    <li><b>Jugendliche:</b> Sind Sie unter 16 Jahre alt, lehnen Sie die Statistik-Cookies bitte ab oder fragen Sie vorher Ihre Eltern (Art. 8 DSGVO).</li>
+    <li><b>Änderungen:</b> Ich passe diese Erklärung an, wenn sich die Website oder die Rechtslage ändert. Ändert sich der Umfang der Einwilligung, frage ich erneut.</li>
+  </ul>
 </main>
 <script>
+  const status = document.getElementById('revoke-status');
+  let c = null;
+  try { c = JSON.parse(localStorage.getItem('consent-v2')); } catch (e) {}
+  if (c && Date.now() - c.t < 31536e6) status.textContent = (c.v === 'granted' ? 'Sie haben am ' : 'Abgelehnt am ') + new Date(c.t).toLocaleDateString('de-DE') + (c.v === 'granted' ? ' eingewilligt.' : '.');
   document.getElementById('revoke').addEventListener('click', () => {
-    try { localStorage.setItem('consent', 'denied'); } catch (e) {}
-    document.getElementById('revoke-status').textContent = 'Widerrufen – der Tag Manager wird nicht mehr geladen.';
+    try { localStorage.setItem('consent-v2', JSON.stringify({ v: 'denied', t: Date.now() })); localStorage.removeItem('consent'); } catch (e) {}
+    document.cookie.split('; ').forEach(x => {
+      const n = x.split('=')[0];
+      if (/^_ga(_|$)/.test(n)) for (const d of ['', '; domain=' + location.hostname]) document.cookie = n + '=; max-age=0; path=/' + d;
+    });
+    status.textContent = 'Widerrufen. Google Tag Manager und Analytics werden nicht mehr geladen, die Cookies sind gelöscht.';
   });
 </script>
 </body>

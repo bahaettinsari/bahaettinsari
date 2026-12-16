@@ -6,16 +6,21 @@
   <script>
     window.dataLayer = window.dataLayer || [];
     function gtag(){dataLayer.push(arguments);}
+    // Auswahl mit Zeitpunkt; gilt 12 Monate. Neuer Schlüssel = neue Abfrage, wenn sich der Einwilligungstext ändert.
+    function consentState() {
+      try { const c = JSON.parse(localStorage.getItem('consent-v2')); return c && Date.now() - c.t < 31536e6 ? c.v : null; } catch (e) { return null; }
+    }
     function loadGTM() {
       if (window.__gtmLoaded) return;
       window.__gtmLoaded = true;
+      gtag('consent', 'default', { analytics_storage: 'granted', ad_storage: 'denied', ad_user_data: 'denied', ad_personalization: 'denied' });
       gtag('js', new Date());
       const s = document.createElement('script');
       s.async = true;
       s.src = 'https://www.googletagmanager.com/gtm.js?id=GTM-W425PBH4';
       document.head.appendChild(s);
     }
-    try { if (localStorage.getItem('consent') === 'granted') loadGTM(); } catch (e) {}
+    if (consentState() === 'granted') loadGTM();
   </script>
   <!-- End Google Tag Manager -->
   <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -310,14 +315,27 @@
   </footer>
 </main>
   <div class="cookie" id="cookie-banner" role="dialog" aria-live="polite" aria-label="Cookie-Einstellungen" hidden>
-    <p><b>Darf ich Statistik-Cookies nutzen?</b> Mit Ihrer Zustimmung lade ich den Google Tag Manager, um zu messen, wie die Seite genutzt wird. Dabei werden Daten an Google übertragen. Ohne Zustimmung wird nichts davon geladen. <a href="datenschutz.html" style="text-decoration:underline">Datenschutz</a></p>
+    <p><b>Darf ich Statistik-Cookies nutzen?</b> Mit Ihrer Einwilligung lade ich den Google Tag Manager und Google Analytics, um zu verstehen, wie die Seite genutzt wird. Dabei werden Daten an Google übertragen, möglicherweise auch in die USA. Die Einwilligung ist freiwillig und jederzeit über „Cookie-Einstellungen“ am Seitenende widerrufbar. <a href="datenschutz.html">Datenschutzerklärung</a></p>
+    <details>
+      <summary>Worin willige ich ein?</summary>
+      <ul>
+        <li><b>Zweck:</b> Reichweite und Nutzung der Website messen. Keine personalisierte Werbung.</li>
+        <li><b>Daten:</b> aufgerufene Seiten, Klicks, Scrolltiefe, Verweildauer, Herkunftsseite, Gerätetyp, Browser, Region; technisch bedingt die IP-Adresse.</li>
+        <li><b>Cookies:</b> _ga und _ga_9TZMW62MY9, jeweils bis zu 2 Jahre.</li>
+        <li><b>Speicherdauer bei Google Analytics:</b> 2 Monate für Nutzer- und Ereignisdaten.</li>
+        <li><b>Empfänger:</b> Google Ireland Limited; eine Übermittlung an Google LLC (USA) ist möglich.</li>
+        <li><b>Rechtsgrundlage:</b> Art. 6 Abs. 1 lit. a DSGVO, § 25 Abs. 1 TDDDG.</li>
+        <li><b>Gültigkeit:</b> 12 Monate, danach frage ich erneut.</li>
+        <li><b>Ohne Einwilligung:</b> Nichts davon wird geladen, die Website funktioniert vollständig.</li>
+      </ul>
+    </details>
     <div class="btns">
       <button type="button" id="cookie-deny">Ablehnen</button>
       <button type="button" id="cookie-accept">Akzeptieren</button>
     </div>
   </div>
 
-<script src="assets/site.js?v=4"></script>
+<script src="assets/site.js?v=5"></script>
 <script src="assets/fx.js"></script>
 <script>
   const $ = id => document.getElementById(id);

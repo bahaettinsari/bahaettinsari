@@ -6,16 +6,21 @@
   <script>
     window.dataLayer = window.dataLayer || [];
     function gtag(){dataLayer.push(arguments);}
+    // Auswahl mit Zeitpunkt; gilt 12 Monate. Neuer Schlüssel = neue Abfrage, wenn sich der Einwilligungstext ändert.
+    function consentState() {
+      try { const c = JSON.parse(localStorage.getItem('consent-v2')); return c && Date.now() - c.t < 31536e6 ? c.v : null; } catch (e) { return null; }
+    }
     function loadGTM() {
       if (window.__gtmLoaded) return;
       window.__gtmLoaded = true;
+      gtag('consent', 'default', { analytics_storage: 'granted', ad_storage: 'denied', ad_user_data: 'denied', ad_personalization: 'denied' });
       gtag('js', new Date());
       const s = document.createElement('script');
       s.async = true;
       s.src = 'https://www.googletagmanager.com/gtm.js?id=GTM-W425PBH4';
       document.head.appendChild(s);
     }
-    try { if (localStorage.getItem('consent') === 'granted') loadGTM(); } catch (e) {}
+    if (consentState() === 'granted') loadGTM();
   </script>
   <!-- End Google Tag Manager -->
   <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -36,7 +41,7 @@
   <title>Fallbeispiel E-Commerce Vardeno – Bahaettin Sari</title>
   <link rel="preload" href="fonts/InterTight-latin.woff2" as="font" type="font/woff2" crossorigin>
   <style>@font-face { font-family: 'Geist Mono'; font-style: normal; font-weight: 400; font-display: swap; src: url(fonts/GeistMono-ext.woff2) format('woff2'); unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF; } @font-face { font-family: 'Geist Mono'; font-style: normal; font-weight: 400; font-display: swap; src: url(fonts/GeistMono-latin.woff2) format('woff2'); unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD; } @font-face { font-family: 'Geist Mono'; font-style: normal; font-weight: 500; font-display: swap; src: url(fonts/GeistMono-ext.woff2) format('woff2'); unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF; } @font-face { font-family: 'Geist Mono'; font-style: normal; font-weight: 500; font-display: swap; src: url(fonts/GeistMono-latin.woff2) format('woff2'); unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD; } @font-face { font-family: 'Inter Tight'; font-style: normal; font-weight: 400; font-display: swap; src: url(fonts/InterTight-ext.woff2) format('woff2'); unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF; } @font-face { font-family: 'Inter Tight'; font-style: normal; font-weight: 400; font-display: swap; src: url(fonts/InterTight-latin.woff2) format('woff2'); unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD; } @font-face { font-family: 'Inter Tight'; font-style: normal; font-weight: 500; font-display: swap; src: url(fonts/InterTight-ext.woff2) format('woff2'); unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF; } @font-face { font-family: 'Inter Tight'; font-style: normal; font-weight: 500; font-display: swap; src: url(fonts/InterTight-latin.woff2) format('woff2'); unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD; } @font-face { font-family: 'Inter Tight'; font-style: normal; font-weight: 600; font-display: swap; src: url(fonts/InterTight-ext.woff2) format('woff2'); unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF; } @font-face { font-family: 'Inter Tight'; font-style: normal; font-weight: 600; font-display: swap; src: url(fonts/InterTight-latin.woff2) format('woff2'); unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD; } @font-face { font-family: 'Inter Tight'; font-style: normal; font-weight: 700; font-display: swap; src: url(fonts/InterTight-ext.woff2) format('woff2'); unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF; } @font-face { font-family: 'Inter Tight'; font-style: normal; font-weight: 700; font-display: swap; src: url(fonts/InterTight-latin.woff2) format('woff2'); unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD; }</style>
-  <link href="assets/site.css?v=3" rel="stylesheet">
+  <link href="assets/site.css?v=4" rel="stylesheet">
   <link href="assets/theme.css?v=7" rel="stylesheet">
 <link href="assets/fall.css?v=9" rel="stylesheet">
 </head>
@@ -175,14 +180,27 @@
   <footer class="wrap"><span>© Bahaettin Sari</span><a href="./">Start</a><a href="projekte.html">Projekte</a><a href="marketing-mit-daten.html">Marketing mit Daten</a><a href="datenschutz.html">Datenschutz</a><button type="button" class="linkish" id="cookie-settings">Cookie-Einstellungen</button><a href="#main">Zum Anfang ↑</a></footer>
 
   <div class="cookie" id="cookie-banner" role="dialog" aria-live="polite" aria-label="Cookie-Einstellungen" hidden>
-    <p><b>Darf ich Statistik-Cookies nutzen?</b> Mit Ihrer Zustimmung lade ich den Google Tag Manager, um zu messen, wie die Seite genutzt wird. Dabei werden Daten an Google übertragen. Ohne Zustimmung wird nichts davon geladen. <a href="datenschutz.html" style="text-decoration:underline">Datenschutz</a></p>
+    <p><b>Darf ich Statistik-Cookies nutzen?</b> Mit Ihrer Einwilligung lade ich den Google Tag Manager und Google Analytics, um zu verstehen, wie die Seite genutzt wird. Dabei werden Daten an Google übertragen, möglicherweise auch in die USA. Die Einwilligung ist freiwillig und jederzeit über „Cookie-Einstellungen“ am Seitenende widerrufbar. <a href="datenschutz.html">Datenschutzerklärung</a></p>
+    <details>
+      <summary>Worin willige ich ein?</summary>
+      <ul>
+        <li><b>Zweck:</b> Reichweite und Nutzung der Website messen. Keine personalisierte Werbung.</li>
+        <li><b>Daten:</b> aufgerufene Seiten, Klicks, Scrolltiefe, Verweildauer, Herkunftsseite, Gerätetyp, Browser, Region; technisch bedingt die IP-Adresse.</li>
+        <li><b>Cookies:</b> _ga und _ga_9TZMW62MY9, jeweils bis zu 2 Jahre.</li>
+        <li><b>Speicherdauer bei Google Analytics:</b> 2 Monate für Nutzer- und Ereignisdaten.</li>
+        <li><b>Empfänger:</b> Google Ireland Limited; eine Übermittlung an Google LLC (USA) ist möglich.</li>
+        <li><b>Rechtsgrundlage:</b> Art. 6 Abs. 1 lit. a DSGVO, § 25 Abs. 1 TDDDG.</li>
+        <li><b>Gültigkeit:</b> 12 Monate, danach frage ich erneut.</li>
+        <li><b>Ohne Einwilligung:</b> Nichts davon wird geladen, die Website funktioniert vollständig.</li>
+      </ul>
+    </details>
     <div class="btns">
       <button type="button" id="cookie-deny">Ablehnen</button>
       <button type="button" id="cookie-accept">Akzeptieren</button>
     </div>
   </div>
 
-<script src="assets/site.js?v=4"></script>
+<script src="assets/site.js?v=5"></script>
 <script src="assets/fx.js"></script>
 </body>
 </html>
