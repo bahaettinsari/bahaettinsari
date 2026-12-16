@@ -8,6 +8,11 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parent.parent
 CASES = ["fall-cafe.html", "fall-restaurant.html", "fall-einzelhandel.html", "fall-showroom.html",
          "fall-ecommerce.html", "fall-b2b.html", "fall-medizintechnik.html", "fall-kongress.html"]
+SEO_PAGES = ["seo-projekt.html", "meta-description-checker.html", "search-console-kennzahlen.html", "meta-description-laenge.html", "geo-seo-unterschied.html",
+             "ratgeber.html", "minijob-rechner.html", "werkstudent.html", "mindestlohn.html",
+             "urlaubsanspruch.html", "brueckentage.html", "marketing-kalender.html", "lebenslauf-werkstudent.html",
+             "bewerbung-mit-ki.html", "stundenlohn-rechner.html", "notenrechner.html", "kalenderwoche.html",
+             "arbeitstage.html", "marketing-rechner.html", "zeichenzaehler.html", "utm-generator.html"]
 REDIRECTS = {"konzept.html": "fall-cafe.html", "konzept-ecommerce.html": "fall-ecommerce.html",
              "konzept-b2b.html": "fall-b2b.html"}
 BANNED_NAMES = ["GLIMM", "NAHT", "TAKTO"]  # failed the brand check, see docs/markenpruefung.md
@@ -133,7 +138,7 @@ def check_nav():
 
 def check_sitemap():
     t = (ROOT / "sitemap.xml").read_text(encoding="utf-8")
-    errs = [f"sitemap lacks {u}" for u in ["branchen.html"] + CASES if f"{BASE}{u}<" not in t]
+    errs = [f"sitemap lacks {u}" for u in ["branchen.html"] + CASES + SEO_PAGES if f"{BASE}{u}<" not in t]
     errs += [f"sitemap still lists {u}" for u in REDIRECTS if f"{BASE}{u}<" in t]
     return errs
 
@@ -152,10 +157,13 @@ def main():
         planned = () if phase == "all" else set(CASES) | {"branchen.html"}
         errs += [f"{name}: {e}" for e in check_case(f, planned)]
     if phase == "all":
-        if (ROOT / "branchen.html").exists():
+        for name in ["branchen.html"] + SEO_PAGES:
+            b = ROOT / name
+            if not b.exists():
+                errs.append(f"{name}: missing")
+                continue
             n += 1
-            b = ROOT / "branchen.html"
-            errs += [f"branchen.html: {e}" for e in check_common(b, b.read_text(encoding="utf-8"), parse(b))]
+            errs += [f"{name}: {e}" for e in check_common(b, b.read_text(encoding="utf-8"), parse(b))]
         errs += check_redirects() + check_nav() + check_sitemap()
     for e in errs:
         print("FAIL", e)

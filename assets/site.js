@@ -4,9 +4,14 @@
     const a = e.target.closest('a');
     if (!a || !window.__gtmLoaded) return;
     const where = a.closest('section, header, footer')?.id || 'seite';
-    if (a.href.startsWith('mailto:')) gtag('event', 'email_click', { link_location: where });
+    if (a.dataset.share) gtag('event', 'share', { method: a.dataset.share });
+    else if (a.hasAttribute('download')) gtag('event', 'vorlage_download', { file_name: a.pathname.split('/').pop() });
+    else if (a.href.startsWith('mailto:')) gtag('event', 'email_click', { link_location: where });
     else if (a.hostname.endsWith('linkedin.com')) gtag('event', 'linkedin_click', { link_location: where });
   });
+  // Erste Eingabe in einem Werkzeug zählt einmal pro Seitenaufruf; der eingegebene Text wird nie gesendet.
+  let used = false;
+  document.getElementById('tool')?.addEventListener('input', () => { if (!used && window.__gtmLoaded) { used = true; gtag('event', 'tool_use', { tool_name: location.pathname.split('/').pop() }); } });
   // Cookie consent: "Ablehnen" and "Akzeptieren" are equally prominent; choice is stored locally and can be changed in the footer.
   const banner = document.getElementById('cookie-banner');
   const set = v => { try { localStorage.setItem('consent-v2', JSON.stringify({ v, t: Date.now() })); localStorage.removeItem('consent'); } catch (e) {} };

@@ -1,0 +1,137 @@
+<!doctype html>
+<html lang="de">
+<head>
+  <meta charset="utf-8">
+    <!-- Google Tag Manager: loads only after consent (see cookie banner script at the end of body) -->
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    // Auswahl mit Zeitpunkt; gilt 12 Monate. Neuer Schlüssel = neue Abfrage, wenn sich der Einwilligungstext ändert.
+    function consentState() {
+      try { const c = JSON.parse(localStorage.getItem('consent-v2')); return c && Date.now() - c.t < 31536e6 ? c.v : null; } catch (e) { return null; }
+    }
+    function loadGTM() {
+      if (window.__gtmLoaded) return;
+      window.__gtmLoaded = true;
+      gtag('consent', 'default', { analytics_storage: 'granted', ad_storage: 'denied', ad_user_data: 'denied', ad_personalization: 'denied' });
+      gtag('js', new Date());
+      const s = document.createElement('script');
+      s.async = true;
+      s.src = 'https://www.googletagmanager.com/gtm.js?id=GTM-W425PBH4';
+      document.head.appendChild(s);
+    }
+    if (consentState() === 'granted') loadGTM();
+  </script>
+  <!-- End Google Tag Manager -->
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#000000">
+  <meta name="description" content="GEO oder SEO? Was Generative Engine Optimization bedeutet, was Google dazu schreibt und was man selbst prüfen kann.">
+  <link rel="canonical" href="https://bahaettinsari.github.io/bahaettinsari/geo-seo-unterschied.html">
+  <meta property="og:type" content="article">
+  <meta property="og:title" content="GEO und SEO: der Unterschied – Bahaettin Sari">
+  <meta property="og:description" content="GEO oder SEO? Was Generative Engine Optimization bedeutet, was Google dazu schreibt und was man selbst prüfen kann.">
+  <meta property="og:image" content="https://bahaettinsari.github.io/bahaettinsari/assets/og/geo-seo-unterschied.jpg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Vergleich: links eine Liste mit Links, rechts eine KI-Antwort mit Quelle">
+  <meta property="og:url" content="https://bahaettinsari.github.io/bahaettinsari/geo-seo-unterschied.html">
+  <link rel="icon" type="image/png" sizes="32x32" href="assets/favicon-32.png?v=4">
+  <link rel="icon" type="image/png" sizes="96x96" href="assets/favicon-96.png?v=4">
+  <link rel="apple-touch-icon" href="assets/apple-touch-icon.png?v=4">
+  <title>GEO und SEO: der Unterschied – Bahaettin Sari</title>
+  <link rel="preload" href="fonts/InterTight-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <style>@font-face { font-family: 'Geist Mono'; font-style: normal; font-weight: 400; font-display: swap; src: url(fonts/GeistMono-ext.woff2) format('woff2'); unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF; } @font-face { font-family: 'Geist Mono'; font-style: normal; font-weight: 400; font-display: swap; src: url(fonts/GeistMono-latin.woff2) format('woff2'); unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD; } @font-face { font-family: 'Geist Mono'; font-style: normal; font-weight: 500; font-display: swap; src: url(fonts/GeistMono-ext.woff2) format('woff2'); unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF; } @font-face { font-family: 'Geist Mono'; font-style: normal; font-weight: 500; font-display: swap; src: url(fonts/GeistMono-latin.woff2) format('woff2'); unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD; } @font-face { font-family: 'Inter Tight'; font-style: normal; font-weight: 400; font-display: swap; src: url(fonts/InterTight-ext.woff2) format('woff2'); unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF; } @font-face { font-family: 'Inter Tight'; font-style: normal; font-weight: 400; font-display: swap; src: url(fonts/InterTight-latin.woff2) format('woff2'); unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD; } @font-face { font-family: 'Inter Tight'; font-style: normal; font-weight: 500; font-display: swap; src: url(fonts/InterTight-ext.woff2) format('woff2'); unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF; } @font-face { font-family: 'Inter Tight'; font-style: normal; font-weight: 500; font-display: swap; src: url(fonts/InterTight-latin.woff2) format('woff2'); unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD; } @font-face { font-family: 'Inter Tight'; font-style: normal; font-weight: 600; font-display: swap; src: url(fonts/InterTight-ext.woff2) format('woff2'); unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF; } @font-face { font-family: 'Inter Tight'; font-style: normal; font-weight: 600; font-display: swap; src: url(fonts/InterTight-latin.woff2) format('woff2'); unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD; } @font-face { font-family: 'Inter Tight'; font-style: normal; font-weight: 700; font-display: swap; src: url(fonts/InterTight-ext.woff2) format('woff2'); unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF; } @font-face { font-family: 'Inter Tight'; font-style: normal; font-weight: 700; font-display: swap; src: url(fonts/InterTight-latin.woff2) format('woff2'); unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD; }</style>
+  <link href="assets/site.css?v=4" rel="stylesheet">
+  <link href="assets/theme.css?v=7" rel="stylesheet">
+  <link href="assets/start.css?v=10" rel="stylesheet">
+  <link href="assets/pages.css?v=1" rel="stylesheet">
+  <link href="assets/seo.css?v=1" rel="stylesheet">
+  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "BlogPosting", "headline": "GEO und SEO: der Unterschied", "description": "GEO oder SEO? Was Generative Engine Optimization bedeutet, was Google dazu schreibt und was man selbst prüfen kann.", "image":"https://bahaettinsari.github.io/bahaettinsari/assets/og/geo-seo-unterschied.jpg","datePublished": "2026-12-17", "inLanguage": "de", "mainEntityOfPage": "https://bahaettinsari.github.io/bahaettinsari/geo-seo-unterschied.html", "author": {"@type": "Person", "name": "Bahaettin Sari", "url": "https://bahaettinsari.github.io/bahaettinsari/"}}</script>
+  <script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Ratgeber", "item": "https://bahaettinsari.github.io/bahaettinsari/ratgeber.html"}, {"@type": "ListItem", "position": 2, "name": "GEO und SEO: der Unterschied", "item": "https://bahaettinsari.github.io/bahaettinsari/geo-seo-unterschied.html"}]}]}</script>
+  <link rel="alternate" type="application/rss+xml" title="Ratgeber von Bahaettin Sari" href="feed.xml">
+</head>
+<body>
+  <a class="skip" href="#main">Zum Inhalt</a>
+
+  <header class="top">
+    <div class="wrap">
+      <a class="brand" href="./">Bahaettin Sari</a>
+      <nav aria-label="Hauptnavigation"><a href="./">Start</a><a href="branchen.html">Portfolio</a><a href="ueber-mich.html">Über mich</a><a href="lebenslauf.html">Lebenslauf</a></nav>
+      <a class="dot" href="./#kontakt">Kontakt</a>
+      <details class="mnav"><summary aria-label="Menü öffnen">Menü</summary><nav aria-label="Mobile Navigation"><a href="./">Start</a><a href="branchen.html">Portfolio</a><a href="ueber-mich.html">Über mich</a><a href="lebenslauf.html">Lebenslauf</a><a href="./#kontakt">Kontakt</a></nav></details>
+    </div>
+  </header>
+
+  <main id="main" class="wrap">
+    <header class="page-head"><p class="label">SEO-Projekt · Artikel</p><h1 class="long">GEO und SEO: der Unterschied</h1><p>Was Generative Engine Optimization bedeutet, was daran neu ist und was man sich sparen kann.</p></header>
+
+    <figure class="cover" role="img" aria-label="Vergleich: links eine Liste mit Links, rechts eine KI-Antwort mit Quelle"><svg viewBox="0 0 800 450" preserveAspectRatio="xMidYMid slice" aria-hidden="true" focusable="false"><rect x="0" y="0" width="800" height="450" rx="0" fill="#120e20"/><text x="60" y="78" font-size="40" font-weight="700" fill="#fff" text-anchor="start">SEO</text><text x="430" y="78" font-size="40" font-weight="700" fill="#fff" text-anchor="start">GEO</text><rect x="60" y="105" width="310" height="80" rx="14" fill="#241d3d"/><rect x="82" y="125" width="180" height="14" rx="7" fill="#a8c7fa"/><rect x="82" y="152" width="250" height="10" rx="5" fill="#6b6390"/><rect x="60" y="200" width="310" height="80" rx="14" fill="#241d3d"/><rect x="82" y="220" width="180" height="14" rx="7" fill="#a8c7fa"/><rect x="82" y="247" width="250" height="10" rx="5" fill="#6b6390"/><rect x="60" y="295" width="310" height="80" rx="14" fill="#241d3d"/><rect x="82" y="315" width="180" height="14" rx="7" fill="#a8c7fa"/><rect x="82" y="342" width="250" height="10" rx="5" fill="#6b6390"/><rect x="430" y="105" width="310" height="270" rx="20" fill="#3b2f6b"/><rect x="455" y="132" width="250" height="12" rx="6" fill="#cfc6f5"/><rect x="455" y="162" width="230" height="12" rx="6" fill="#cfc6f5"/><rect x="455" y="192" width="255" height="12" rx="6" fill="#cfc6f5"/><rect x="455" y="222" width="170" height="12" rx="6" fill="#cfc6f5"/><rect x="455" y="290" width="120" height="56" rx="14" fill="#3F74F2"/><text x="515" y="327" font-size="26" font-weight="700" fill="#fff" text-anchor="middle">Quelle</text><text x="60" y="425" font-size="26" font-weight="600" fill="#c5bfe0" text-anchor="start">Liste mit Links</text><text x="430" y="425" font-size="26" font-weight="600" fill="#c5bfe0" text-anchor="start">Antwort mit Quelle</text></svg></figure>
+    <article class="art">
+      <p class="short"><strong>Kurz gesagt:</strong> SEO sorgt dafür, dass eine Seite in Suchergebnissen gefunden wird. GEO soll dafür sorgen, dass sie in Antworten von KI-Systemen genannt wird. Die Grundlage ist weitgehend dieselbe.</p>
+      <h2>Was bedeutet GEO?</h2>
+      <p>GEO steht für Generative Engine Optimization. Gemeint sind Systeme, die keine reine Linkliste zeigen, sondern eine Antwort formulieren, zum Beispiel ChatGPT oder die KI-Übersichten von Google. Mit Standorten hat dieses GEO nichts zu tun. Dafür gibt es den Begriff lokales SEO.</p>
+      <h2>Der Vergleich</h2>
+      <div class="seo-scroll"><table class="seo-t"><thead><tr><th scope="col">Frage</th><th scope="col">SEO</th><th scope="col">GEO</th></tr></thead><tbody><tr><td>Wo erscheint man?</td><td>Suchergebnis</td><td>KI-Antwort</td></tr><tr><td>Was ist das Ziel?</td><td>Klick</td><td>Nennung oder Link</td></tr><tr><td>Wie misst man es?</td><td>Search Console</td><td>Stichproben, Besuche aus KI-Diensten</td></tr></tbody></table></div>
+      <h2>Was sagt Google?</h2>
+      <p>Für Google ist die Optimierung für KI-Antworten weiterhin SEO. Die KI-Funktionen greifen auf denselben Suchindex und dieselben Ranking-Systeme zu. Google nennt auch Dinge, die man für die Google-Suche nicht braucht:</p>
+      <ul>
+        <li>eine Datei namens llms.txt oder besondere Auszeichnungen für KI,</li>
+        <li>Texte, die in winzige Abschnitte zerlegt sind,</li>
+        <li>eine eigene Schreibweise nur für KI-Systeme.</li>
+      </ul>
+      <p>Das gilt für Google. Andere Anbieter können anders arbeiten.</p>
+      <h2>Was sagt die Forschung?</h2>
+      <p>Der Begriff wurde durch eine Studie bekannt, die 2024 auf der Fachkonferenz KDD erschien. In ihren Tests stieg die Sichtbarkeit in KI-Antworten um bis zu 40&nbsp;%. Die Wirkung unterschied sich stark nach Themengebiet. Der Wert ist ein Höchstwert aus einem Versuch und keine Zusage für die eigene Website.</p>
+      <h2>Was man selbst prüfen kann</h2>
+      <ol>
+        <li><strong>Zugang:</strong> Wer in der ChatGPT-Suche erscheinen möchte, sollte den Crawler OAI-SearchBot in der robots.txt nicht sperren. Er ist getrennt vom GPTBot, der Inhalte für das Training sammelt. Man kann also das eine erlauben und das andere ablehnen.</li>
+        <li><strong>Klare Antworten:</strong> Steht die Antwort auf die wichtigste Frage früh und verständlich auf der Seite?</li>
+        <li><strong>Eigenes Wissen:</strong> Gibt es etwas, das nicht schon auf hundert anderen Seiten steht? Eigene Zahlen, Fotos oder Erfahrungen zählen dazu.</li>
+        <li><strong>Stichprobe:</strong> Fünf typische Kundenfragen in mehreren KI-Diensten stellen und notieren, wer genannt wird. Nach einigen Wochen wiederholen. Die Antworten schwanken, deshalb sagt ein einzelner Versuch wenig.</li>
+      </ol>
+      <h2>Warum mich das beschäftigt</h2>
+      <p>In meiner Masterarbeit untersuche ich, wie generative KI SEO und Content-Marketing in deutschen Unternehmen verändert.</p>
+      <a class="btn p" href="seo-projekt.html">Zum SEO-Projekt <span class="arrow" aria-hidden="true">→</span></a>
+<div class="src"><strong>Quellen</strong><ul><li><a href="https://developers.google.com/search/docs/fundamentals/ai-optimization-guide" target="_blank" rel="noopener noreferrer">Google Search Central: Optimizing your website for generative AI features</a></li><li><a href="https://arxiv.org/abs/2311.09735" target="_blank" rel="noopener noreferrer">Aggarwal et al.: GEO: Generative Engine Optimization (KDD 2024)</a></li><li><a href="https://developers.openai.com/api/docs/bots" target="_blank" rel="noopener noreferrer">OpenAI: Overview of OpenAI Crawlers</a></li></ul><p>Stand: 17. Dezember 2026. Dieser Artikel gehört zu meinem <a href="seo-projekt.html">SEO-Projekt</a>.</p></div>
+    </article>
+
+    <p class="share"><b>Teilen:</b> <a data-share="linkedin" href="https://www.linkedin.com/sharing/share-offsite/?url=https%3A%2F%2Fbahaettinsari.github.io%2Fbahaettinsari%2Fgeo-seo-unterschied.html" target="_blank" rel="noopener noreferrer">LinkedIn</a> <a data-share="whatsapp" href="https://wa.me/?text=https%3A%2F%2Fbahaettinsari.github.io%2Fbahaettinsari%2Fgeo-seo-unterschied.html" target="_blank" rel="noopener noreferrer">WhatsApp</a> <a data-share="email" href="mailto:?subject=GEO%20oder%20SEO?%20Wenn%20die%20KI%20die%20Antwort%20gibt&amp;body=https%3A%2F%2Fbahaettinsari.github.io%2Fbahaettinsari%2Fgeo-seo-unterschied.html">E-Mail</a></p>
+
+    <section class="section" aria-labelledby="w-h"><h2 id="w-h" class="nw-h">Weiterlesen</h2><div class="nw-3"><a class="nw " href="search-console-kennzahlen.html"><figure><svg viewBox="0 0 800 450" preserveAspectRatio="xMidYMid slice" aria-hidden="true" focusable="false"><rect x="0" y="0" width="800" height="450" rx="0" fill="#120e20"/><text x="100" y="385" font-size="24" font-weight="600" fill="#c5bfe0" text-anchor="middle">08.</text><rect x="162" y="309" width="36" height="36" rx="4" fill="#3F74F2"/><rect x="202" y="291" width="36" height="54" rx="4" fill="#22A6A0"/><text x="200" y="385" font-size="24" font-weight="600" fill="#c5bfe0" text-anchor="middle">09.</text><rect x="262" y="309" width="36" height="36" rx="4" fill="#3F74F2"/><rect x="302" y="309" width="36" height="36" rx="4" fill="#22A6A0"/><text x="300" y="385" font-size="24" font-weight="600" fill="#c5bfe0" text-anchor="middle">10.</text><rect x="362" y="255" width="36" height="90" rx="4" fill="#3F74F2"/><rect x="402" y="93" width="36" height="252" rx="4" fill="#22A6A0"/><text x="400" y="385" font-size="24" font-weight="600" fill="#c5bfe0" text-anchor="middle">11.</text><rect x="462" y="327" width="36" height="18" rx="4" fill="#3F74F2"/><rect x="502" y="327" width="36" height="18" rx="4" fill="#22A6A0"/><text x="500" y="385" font-size="24" font-weight="600" fill="#c5bfe0" text-anchor="middle">12.</text><rect x="562" y="291" width="36" height="54" rx="4" fill="#3F74F2"/><rect x="602" y="237" width="36" height="108" rx="4" fill="#22A6A0"/><text x="600" y="385" font-size="24" font-weight="600" fill="#c5bfe0" text-anchor="middle">13.</text><rect x="702" y="309" width="36" height="36" rx="4" fill="#22A6A0"/><text x="700" y="385" font-size="24" font-weight="600" fill="#c5bfe0" text-anchor="middle">14.</text><rect x="60" y="36" width="26" height="26" rx="6" fill="#3F74F2"/><text x="98" y="59" font-size="28" font-weight="600" fill="#fff" text-anchor="start">Klicks</text><rect x="215" y="36" width="26" height="26" rx="6" fill="#22A6A0"/><text x="253" y="59" font-size="28" font-weight="600" fill="#fff" text-anchor="start">Impressionen</text></svg></figure><p class="label">SEO</p><h3>Search Console: Vier Zahlen, einfach erklärt</h3><p>Klicks, Impressionen, CTR und Position an echten Daten.</p></a><a class="nw " href="meta-description-laenge.html"><figure><svg viewBox="0 0 800 450" preserveAspectRatio="xMidYMid slice" aria-hidden="true" focusable="false"><rect x="0" y="0" width="800" height="450" rx="0" fill="#120e20"/><rect x="50" y="90" width="700" height="250" rx="26" fill="#1f2126"/><text x="90" y="150" font-size="26" font-weight="400" fill="#b4b8be" text-anchor="start">ihre-website.de › seite</text><text x="90" y="203" font-size="42" font-weight="500" fill="#a8c7fa" text-anchor="start">Frühstück in Wiesbaden</text><text x="90" y="252" font-size="28" font-weight="400" fill="#c4c7cc" text-anchor="start">Frühstück und hausgemachter Kuchen</text><text x="90" y="292" font-size="28" font-weight="400" fill="#c4c7cc" text-anchor="start">in der Altstadt. Täglich ab 8 Uhr, …</text><text x="50" y="400" font-size="30" font-weight="700" fill="#9B7BFF" text-anchor="start">↑ Diese Zeilen schreiben Sie selbst</text></svg></figure><p class="label">SEO</p><h3>Meta-Description: Die Zeilen, die über den Klick entscheiden</h3><p>Länge, Beispiele und eine Vorlage.</p></a><a class="nw " href="meta-description-checker.html"><figure><svg viewBox="0 0 800 450" preserveAspectRatio="xMidYMid slice" aria-hidden="true" focusable="false"><rect x="0" y="0" width="800" height="450" rx="0" fill="#120e20"/><rect x="60" y="70" width="680" height="180" rx="22" fill="#0a0813"/><rect x="95" y="108" width="590" height="14" rx="7" fill="#8d82bd"/><rect x="95" y="142" width="560" height="14" rx="7" fill="#8d82bd"/><rect x="95" y="176" width="600" height="14" rx="7" fill="#8d82bd"/><rect x="95" y="210" width="280" height="14" rx="7" fill="#8d82bd"/><rect x="60" y="295" width="680" height="26" rx="13" fill="#2c2448"/><rect x="60" y="295" width="649" height="26" rx="13" fill="#22A6A0"/><text x="60" y="375" font-size="40" font-weight="700" fill="#fff" text-anchor="start">878 von 920 Pixeln</text><text x="740" y="375" font-size="40" font-weight="700" fill="#22A6A0" text-anchor="end">passt</text></svg></figure><p class="label">SEO</p><h3>Werkzeug: Passt mein Text in die Google-Suche?</h3><p>Länge prüfen und Vorschau ansehen.</p></a></div></section>
+
+    <section class="card contact glow-border" id="kontakt-pr">
+      <p class="label">Kontakt</p>
+      <h2>Lassen Sie uns sprechen.</h2>
+      <p>Für Stellenangebote und fachlichen Austausch.</p>
+      <p class="mail"><a href="mailto:bahaettinsari.de@gmail.com">bahaettinsari.de@gmail.com</a></p>
+      <div class="cta"><a class="btn p" href="mailto:bahaettinsari.de@gmail.com">E-Mail schreiben <span class="arrow" aria-hidden="true">→</span></a><a class="btn" href="https://www.linkedin.com/in/bahaettinsari" target="_blank" rel="noopener noreferrer">LinkedIn</a></div>
+    </section>
+  </main>
+
+  <footer class="wrap"><span>© Bahaettin Sari</span><a href="./">Start</a><a href="projekte.html">Projekte</a><a href="ratgeber.html">Ratgeber</a><a href="seo-projekt.html">SEO-Projekt</a><a href="marketing-mit-daten.html">Marketing mit Daten</a><a href="datenschutz.html">Datenschutz</a><button type="button" class="linkish" id="cookie-settings">Cookie-Einstellungen</button><a href="#main">Zum Anfang ↑</a></footer>
+
+  <div class="cookie" id="cookie-banner" role="dialog" aria-live="polite" aria-label="Cookie-Einstellungen" hidden>
+    <p><b>Darf ich Statistik-Cookies nutzen?</b> Mit Ihrer Einwilligung lade ich den Google Tag Manager und Google Analytics, um zu verstehen, wie die Seite genutzt wird. Dabei werden Daten an Google übertragen, möglicherweise auch in die USA. Die Einwilligung ist freiwillig und jederzeit über „Cookie-Einstellungen“ am Seitenende widerrufbar. <a href="datenschutz.html">Datenschutzerklärung</a></p>
+    <details>
+      <summary>Worin willige ich ein?</summary>
+      <ul>
+        <li><b>Zweck:</b> Reichweite und Nutzung der Website messen. Keine personalisierte Werbung.</li>
+        <li><b>Daten:</b> aufgerufene Seiten, Klicks, Scrolltiefe, Verweildauer, Herkunftsseite, Gerätetyp, Browser, Region; technisch bedingt die IP-Adresse.</li>
+        <li><b>Cookies:</b> _ga und _ga_9TZMW62MY9, jeweils bis zu 2 Jahre.</li>
+        <li><b>Speicherdauer bei Google Analytics:</b> 2 Monate für Nutzer- und Ereignisdaten.</li>
+        <li><b>Empfänger:</b> Google Ireland Limited; eine Übermittlung an Google LLC (USA) ist möglich.</li>
+        <li><b>Rechtsgrundlage:</b> Art. 6 Abs. 1 lit. a DSGVO, § 25 Abs. 1 TDDDG.</li>
+        <li><b>Gültigkeit:</b> 12 Monate, danach frage ich erneut.</li>
+        <li><b>Ohne Einwilligung:</b> Nichts davon wird geladen, die Website funktioniert vollständig.</li>
+      </ul>
+    </details>
+    <div class="btns">
+      <button type="button" id="cookie-deny">Ablehnen</button>
+      <button type="button" id="cookie-accept">Akzeptieren</button>
+    </div>
+  </div>
+
+<script src="assets/site.js?v=6"></script>
+<script src="assets/fx.js"></script>
+</body>
+</html>
