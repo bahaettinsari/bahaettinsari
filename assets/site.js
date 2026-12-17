@@ -38,12 +38,18 @@
   if (document.body.classList.contains('still')) return;
   if (matchMedia('(prefers-reduced-motion: reduce)').matches || !('IntersectionObserver' in window)) return;
   const io = new IntersectionObserver(entries => {
-    for (const e of entries) if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); }
+    // Positions come from the observer; measuring each element here would force a reflow on load.
+    for (const e of entries) {
+      const el = e.target;
+      if (e.isIntersecting) { el.classList.add('in'); io.unobserve(el); }
+      else if (e.boundingClientRect.top >= innerHeight) {
+        el.classList.add('reveal');
+        if (el.matches('li, .btile, .pf-real a')) el.style.transitionDelay = [...el.parentNode.children].indexOf(el) % 4 * 60 + 'ms';
+      }
+    }
   }, { threshold: .08 });
   for (const el of document.querySelectorAll('.head, main h2, .card, .row, .lead, .stats, .facts li, .does li, .steps li, .result, .to-portfolio, .story p, .story mark, .path li, .tools li, .pf-real a, .btile')) {
-    if (el.matches('.head h2') || el.getBoundingClientRect().top < innerHeight) continue;
-    el.classList.add('reveal');
-    if (el.matches('li, .btile, .pf-real a')) el.style.transitionDelay = [...el.parentNode.children].indexOf(el) % 4 * 60 + 'ms';
+    if (el.matches('.head h2')) continue;
     // Give hover its own transition back. Keep 'in': fx.js (.rv) needs it to stay visible.
     el.addEventListener('transitionend', e => { if (e.target === el && el.classList.contains('in')) { el.classList.remove('reveal'); el.style.transitionDelay = ''; } });
     io.observe(el);
