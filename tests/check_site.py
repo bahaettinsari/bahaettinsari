@@ -15,7 +15,7 @@ SEO_PAGES = ["seo-projekt.html", "meta-description-checker.html", "search-consol
              "arbeitstage.html", "marketing-rechner.html", "zeichenzaehler.html", "utm-generator.html"]
 REDIRECTS = {"konzept.html": "fall-cafe.html", "konzept-ecommerce.html": "fall-ecommerce.html",
              "konzept-b2b.html": "fall-b2b.html"}
-BANNED_NAMES = ["GLIMM", "NAHT", "TAKTO"]  # failed the brand check, see docs/markenpruefung.md
+BANNED_NAMES = ["GLIMM", "NAHT", "TAKTO", "Kavelo", "Olvari", "Brisna", "Lumeka", "Vardeno", "Strevlo", "Morvexa", "Quorvia"]  # no invented brands at all, see docs/markenpruefung.md
 NEVA = ["200+ Neukunden", "CPA < 5", "CPA &lt; 5"]
 MAX_WORDS = 150
 BASE = "https://bahaettinsari.github.io/bahaettinsari/"
@@ -79,8 +79,8 @@ def check_case(path, planned=()):
     text = path.read_text(encoding="utf-8")
     p = parse(path)
     errs = check_common(path, text, p, planned)
-    if "fiktive Marke" not in text:
-        errs.append("missing 'fiktive Marke'")
+    if "Erfundenes Beispiel" not in text:
+        errs.append("missing 'Erfundenes Beispiel'")
     if "Planwerte" not in text and "Modellbeispiel" not in text:
         errs.append("missing 'Planwerte'/'Modellbeispiel'")
     if p.words > MAX_WORDS:
@@ -94,7 +94,7 @@ def check_case(path, planned=()):
         if s in text:
             errs.append(f"Neva figure on case page: {s}")
     for n in BANNED_NAMES:
-        if re.search(rf"\b{n}\b", text):
+        if re.search(rf"\b{n}", text, 0 if n.isupper() else re.I):
             errs.append(f"banned brand name {n}")
     if f'rel="canonical" href="{BASE}{path.name}"' not in text:
         errs.append("canonical missing/wrong")
@@ -131,7 +131,7 @@ def check_nav():
         if f.name != "datenschutz.html" and "assets/theme.css" not in t:
             errs.append(f"{f.name} lacks light theme")
         for n in BANNED_NAMES:
-            if re.search(rf"\b{n}\b", t):
+            if re.search(rf"\b{n}", t, 0 if n.isupper() else re.I):
                 errs.append(f"{f.name}: banned brand name {n}")
     return errs
 
