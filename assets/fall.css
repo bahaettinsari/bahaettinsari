@@ -247,7 +247,11 @@
 .shot > :first-child { border-radius: 1.8rem; box-shadow: 0 0 0 1px #ffffff2e, 0 40px 80px -24px #000; transition: transform .7s var(--ease); }
 .shot:hover > :first-child { transform: translateY(-10px) scale(1.02); }
 .shot figcaption { font-size: 1rem; color: #b4b9c4; } .shot figcaption b { font-size: 1.12rem; }
-@media (min-width: 1000px) { .shot:nth-child(even) { margin-top: 3rem; } }
+/* Mockups enden auf einer Linie, Bildtexte beginnen auf einer Linie */
+.shot { grid-row: span 2; grid-template-rows: subgrid; gap: 1rem; align-items: start; } .shot > :first-child { align-self: end; }
+.btile div:last-child > span { min-height: 2lh; }
+.pf-real a { display: flex; flex-direction: column; } .pf-real b { margin-top: auto; padding-top: .6rem; }
+.fall-head.pf-top { max-width: none; }
 .panel { gap: 1.2rem; border: 0; border-radius: 2rem; padding: clamp(1.4rem, 3vw, 2.2rem); box-shadow: inset 0 0 0 1px #ffffff12; }
 .panel h3 { font-size: clamp(1.4rem, 2.4vw, 1.9rem); font-weight: 700; letter-spacing: -.03em; }
 .planwerte { border-radius: 99px; padding: .4rem .75rem; font-size: .82rem; color: #cfe0ff; background: #6c9bff2e; }

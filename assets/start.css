@@ -160,5 +160,5 @@ main.wrap .h-contact { width: 100%; }
 .t-me p { margin-inline: auto; color: #fff; font-weight: 600; }
 .t-me .t-go { z-index: 1; }
 @media (min-width: 600px) and (max-width: 900px) { .t-me, .t-pf { grid-column: span 6; } }
-.t-pf h3 { font-size: clamp(2.2rem, 5.4vw, 4.2rem); letter-spacing: -.045em; line-height: 1; }
+.t-pf:not(:has(+ .t-ads)) h3 { font-size: clamp(2.2rem, 5.4vw, 4.2rem); letter-spacing: -.045em; line-height: 1; }
 @media (min-width: 901px) { .t-pf .t-strip img { width: 17rem; height: 21rem; } }

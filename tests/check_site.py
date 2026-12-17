@@ -79,8 +79,8 @@ def check_case(path, planned=()):
     text = path.read_text(encoding="utf-8")
     p = parse(path)
     errs = check_common(path, text, p, planned)
-    if "Erfundenes Beispiel" not in text:
-        errs.append("missing 'Erfundenes Beispiel'")
+    if "Beispielkonzept" not in text:
+        errs.append("missing 'Beispielkonzept'")
     if "Planwerte" not in text and "Modellbeispiel" not in text:
         errs.append("missing 'Planwerte'/'Modellbeispiel'")
     if p.words > MAX_WORDS:
